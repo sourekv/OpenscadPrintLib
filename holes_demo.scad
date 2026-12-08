@@ -1,7 +1,7 @@
-// print_holes_demo.scad - open this file in OpenSCAD (F5 preview, F6 render).
-// Test block with every hole type from print_holes.scad, in print orientation
+// holes_demo.scad - open this file in OpenSCAD (F5 preview, F6 render).
+// Test block with every hole type from holes.scad, in print orientation
 // (bottom of the block on the bed). Print it to tune clearances for your printer.
-use <print_holes.scad>
+use <holes.scad>
 
 layer_h = 0.2;   // your slicer layer height
 

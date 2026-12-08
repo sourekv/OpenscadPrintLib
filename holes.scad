@@ -1,10 +1,10 @@
-// print_holes.scad - holes that print without supports (FDM)
+// holes.scad - holes that print without supports (FDM)
 //
 // All modules are NEGATIVES: subtract them with difference(). Units mm.
 //
 // Usage: keep this folder in the OpenSCAD user library folder
-// (Documents/OpenSCAD/libraries/PrintFriendlyHoles), then in any model:
-//     use <PrintFriendlyHoles/print_holes.scad>
+// (Documents/OpenSCAD/libraries/OpenscadPrintLib), then in any model:
+//     use <OpenscadPrintLib/holes.scad>
 // OpenSCAD finds it without a path, in the GUI and on the command line.
 
 // ---------------------------------------------------------------------------

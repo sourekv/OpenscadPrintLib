@@ -1,10 +1,10 @@
-# PrintFriendlyHoles
+# OpenscadPrintLib
 
 [English](#english) | [Česky](#česky)
 
 ## English
 
-OpenSCAD modules for holes that print on an FDM printer without supports:
+OpenSCAD helpers for 3D printing. First part: modules for holes that print on an FDM printer without supports:
 counterbores and countersinks opening on the bed side, horizontal holes,
 nut pockets.
 
@@ -13,14 +13,14 @@ nut pockets.
 Put this folder (or clone the repository) into the OpenSCAD user library
 folder, so OpenSCAD finds it without a path:
 
-- Windows: `Documents\OpenSCAD\libraries\PrintFriendlyHoles`
-- Linux: `~/.local/share/OpenSCAD/libraries/PrintFriendlyHoles`
-- macOS: `~/Documents/OpenSCAD/libraries/PrintFriendlyHoles`
+- Windows: `Documents\OpenSCAD\libraries\OpenscadPrintLib`
+- Linux: `~/.local/share/OpenSCAD/libraries/OpenscadPrintLib`
+- macOS: `~/Documents/OpenSCAD/libraries/OpenscadPrintLib`
 
 Then in any model:
 
 ```
-use <PrintFriendlyHoles/print_holes.scad>
+use <OpenscadPrintLib/holes.scad>
 ```
 
 A project that goes to its own repository can add this library as a git
@@ -42,7 +42,7 @@ All modules are negatives: subtract them with `difference()`.
 `layer_h` must equal the slicer layer height, and `h_large` must be a multiple
 of it, so the bridge layers fall on slicer layers.
 
-`print_holes_demo.scad` is a test block with every hole type: open it in
+`holes_demo.scad` is a test block with every hole type: open it in
 OpenSCAD, or print it to tune the clearances for your printer.
 
 ### Credits
@@ -53,7 +53,7 @@ OpenSCAD, or print it to tune the clearances for your printer.
 
 ## Česky
 
-Moduly pro OpenSCAD na otvory, které se na FDM tiskárně vytisknou bez podpěr:
+Pomůcky pro 3D tisk v OpenSCADu. První část: moduly na otvory, které se na FDM tiskárně vytisknou bez podpěr:
 zahloubení a záhlubníky ze strany podložky, vodorovné otvory, kapsy na matice.
 
 ### Instalace
@@ -61,14 +61,14 @@ zahloubení a záhlubníky ze strany podložky, vodorovné otvory, kapsy na mati
 Tuto složku (nebo klon repozitáře) dejte do uživatelské složky knihoven
 OpenSCADu, ať ji OpenSCAD najde bez cesty:
 
-- Windows: `Dokumenty\OpenSCAD\libraries\PrintFriendlyHoles`
-- Linux: `~/.local/share/OpenSCAD/libraries/PrintFriendlyHoles`
-- macOS: `~/Documents/OpenSCAD/libraries/PrintFriendlyHoles`
+- Windows: `Dokumenty\OpenSCAD\libraries\OpenscadPrintLib`
+- Linux: `~/.local/share/OpenSCAD/libraries/OpenscadPrintLib`
+- macOS: `~/Documents/OpenSCAD/libraries/OpenscadPrintLib`
 
 Pak v kterémkoli modelu:
 
 ```
-use <PrintFriendlyHoles/print_holes.scad>
+use <OpenscadPrintLib/holes.scad>
 ```
 
 Projekt s vlastním repozitářem si může knihovnu přidat jako git submodule do
@@ -90,7 +90,7 @@ Všechny moduly jsou otvory: odečítají se přes `difference()`.
 `layer_h` musí odpovídat výšce vrstvy ve sliceru a `h_large` musí být jejím
 násobkem, aby mosty padly do vrstev.
 
-`print_holes_demo.scad` je zkušební blok se všemi typy otvorů: otevřete ho
+`holes_demo.scad` je zkušební blok se všemi typy otvorů: otevřete ho
 v OpenSCADu, nebo ho vytiskněte a podle něj doladíte vůle pro svou tiskárnu.
 
 ### Poděkování
