@@ -2,8 +2,8 @@
 //
 // All modules are NEGATIVES: subtract them with difference(). Units mm.
 //
-// Usage: keep this folder in the OpenSCAD user library folder
-// (Documents/OpenSCAD/libraries/OpenscadPrintLib), then in any model:
+// Usage: link this folder into the OpenSCAD user library folder as
+// Documents/OpenSCAD/libraries/OpenscadPrintLib (see README), then in any model:
 //     use <OpenscadPrintLib/holes.scad>
 // OpenSCAD finds it without a path, in the GUI and on the command line.
 

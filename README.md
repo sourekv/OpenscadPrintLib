@@ -10,8 +10,15 @@ nut pockets.
 
 ### Install
 
-Put this folder (or clone the repository) into the OpenSCAD user library
-folder, so OpenSCAD finds it without a path:
+Clone the repository next to your other projects and link it into the
+OpenSCAD user library folder, so OpenSCAD finds it without a path. Windows
+(PowerShell, run from the folder with the clone):
+
+```
+New-Item -ItemType Junction -Path "$([Environment]::GetFolderPath("MyDocuments"))\OpenSCAD\libraries\OpenscadPrintLib" -Target "$PWD\OpenscadPrintLib"
+```
+
+On Linux and macOS use `ln -s`. The library folder is:
 
 - Windows: `Documents\OpenSCAD\libraries\OpenscadPrintLib`
 - Linux: `~/.local/share/OpenSCAD/libraries/OpenscadPrintLib`
@@ -58,8 +65,15 @@ zahloubení a záhlubníky ze strany podložky, vodorovné otvory, kapsy na mati
 
 ### Instalace
 
-Tuto složku (nebo klon repozitáře) dejte do uživatelské složky knihoven
-OpenSCADu, ať ji OpenSCAD najde bez cesty:
+Repozitář naklonujte k ostatním projektům a do uživatelské složky knihoven
+OpenSCADu na něj dejte odkaz, ať ho OpenSCAD najde bez cesty. Windows
+(PowerShell, spustit ve složce s klonem):
+
+```
+New-Item -ItemType Junction -Path "$([Environment]::GetFolderPath("MyDocuments"))\OpenSCAD\libraries\OpenscadPrintLib" -Target "$PWD\OpenscadPrintLib"
+```
+
+Na Linuxu a macOS použijte `ln -s`. Složka knihoven je:
 
 - Windows: `Dokumenty\OpenSCAD\libraries\OpenscadPrintLib`
 - Linux: `~/.local/share/OpenSCAD/libraries/OpenscadPrintLib`
