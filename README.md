@@ -61,7 +61,7 @@ OpenSCAD, or print it to tune the clearances for your printer.
 ## Česky
 
 Pomůcky pro 3D tisk v OpenSCADu. První část: moduly na otvory, které se na FDM tiskárně vytisknou bez podpěr:
-zahloubení a záhlubníky ze strany podložky, vodorovné otvory, kapsy na matice.
+válcová a kuželová zahloubení ze strany podložky, vodorovné otvory, kapsy na matice.
 
 ### Instalace
 
@@ -94,8 +94,8 @@ Všechny moduly jsou otvory: odečítají se přes `difference()`.
 
 | Modul | Použití |
 |---|---|
-| `bridged_counterbore(d_small, d_large, h_large, h_total, layer_h, rot)` | zahloubení ze strany podložky; nad širokým otvorem dvě vrstvy mostů (drážka, pak čtverec), otvor zůstane průchozí |
-| `countersink_bed(d_head, d_hole, h_total, sink)` | záhlubník 90° ze strany podložky (převis 45°) |
+| `bridged_counterbore(d_small, d_large, h_large, h_total, layer_h, rot)` | válcové zahloubení ze strany podložky; nad širokým otvorem dvě vrstvy mostů (drážka, pak čtverec), otvor zůstane průchozí |
+| `countersink_bed(d_head, d_hole, h_total, sink)` | kuželové zahloubení 90° ze strany podložky (převis 45°) |
 | `bridged_hole(d, l, layer_h, k)` | vodorovný kulatý otvor s mostem jedné vrstvy nahoře |
 | `teardrop_hole(d, l, flat)` | vodorovný otvor jako kapka (špička 45° nahoře) |
 | `square_nut_pocket(s, t, open_len)` | kapsa na čtvercovou matici (DIN 562), otevřená do boku |
