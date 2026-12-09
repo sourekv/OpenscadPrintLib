@@ -9,8 +9,7 @@
 // or all of them through this file:
 //     use <OpenscadPrintLib/holes/all.scad>
 //
-// The library folder is linked into the OpenSCAD user library folder as
-// Documents/OpenSCAD/libraries/OpenscadPrintLib (see README).
+// OpenSCAD finds the library through OPENSCADPATH (see README).
 
 include <counterbore.scad>
 include <countersink.scad>

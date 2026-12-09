@@ -17,19 +17,21 @@ Each kind of helper has its own folder; inside it, one file per type,
 
 ### Install
 
-Clone the repository next to your other projects and link it into the
-OpenSCAD user library folder, so OpenSCAD finds it without a path. Windows
-(PowerShell, run from the folder with the clone):
+Clone the repository next to your other projects and add the folder that
+holds the clone to the OpenSCAD library path `OPENSCADPATH`, so OpenSCAD
+finds it without a path. Windows (PowerShell, run from the folder with the
+clone, then restart OpenSCAD):
 
 ```
-New-Item -ItemType Junction -Path "$([Environment]::GetFolderPath("MyDocuments"))\OpenSCAD\libraries\OpenscadPrintLib" -Target "$PWD\OpenscadPrintLib"
+[Environment]::SetEnvironmentVariable("OPENSCADPATH", "$PWD", "User")
 ```
 
-On Linux and macOS use `ln -s`. The library folder is:
+Linux and macOS: `export OPENSCADPATH=<folder with the clone>` in the shell
+profile. Several folders: separate them with `;` (Windows) or `:`.
 
-- Windows: `Documents\OpenSCAD\libraries\OpenscadPrintLib`
-- Linux: `~/.local/share/OpenSCAD/libraries/OpenscadPrintLib`
-- macOS: `~/Documents/OpenSCAD/libraries/OpenscadPrintLib`
+Do not link the clone into the OpenSCAD library folder with a junction or a
+symbolic link: OpenSCAD 2021.01 on Windows then fails on files that load
+other files of the library (`cube.scad`, `all.scad`).
 
 Then in any model attach only the files you use (see the tables), or a whole
 folder at once:
@@ -39,7 +41,7 @@ use <OpenscadPrintLib/holes/counterbore.scad>
 use <OpenscadPrintLib/holes/all.scad>
 ```
 
-Keep one clone of the library and link it; do not copy it into projects.
+Keep one clone of the library; do not copy it into projects.
 
 ### Holes
 
@@ -103,19 +105,21 @@ Každý druh pomůcek má svou složku; v ní jeden soubor na každý typ,
 
 ### Instalace
 
-Repozitář naklonujte k ostatním projektům a do uživatelské složky knihoven
-OpenSCADu na něj dejte odkaz, ať ho OpenSCAD najde bez cesty. Windows
-(PowerShell, spustit ve složce s klonem):
+Repozitář naklonujte k ostatním projektům a složku, ve které klon leží,
+přidejte do cesty knihoven OpenSCADu `OPENSCADPATH`, ať ho OpenSCAD najde
+bez cesty. Windows (PowerShell, spustit ve složce s klonem, pak OpenSCAD
+restartovat):
 
 ```
-New-Item -ItemType Junction -Path "$([Environment]::GetFolderPath("MyDocuments"))\OpenSCAD\libraries\OpenscadPrintLib" -Target "$PWD\OpenscadPrintLib"
+[Environment]::SetEnvironmentVariable("OPENSCADPATH", "$PWD", "User")
 ```
 
-Na Linuxu a macOS použijte `ln -s`. Složka knihoven je:
+Linux a macOS: `export OPENSCADPATH=<složka s klonem>` v profilu shellu.
+Více složek se odděluje `;` (Windows) nebo `:`.
 
-- Windows: `Dokumenty\OpenSCAD\libraries\OpenscadPrintLib`
-- Linux: `~/.local/share/OpenSCAD/libraries/OpenscadPrintLib`
-- macOS: `~/Documents/OpenSCAD/libraries/OpenscadPrintLib`
+Klon nepropojujte do složky knihoven OpenSCADu přes junction ani symbolický
+odkaz: OpenSCAD 2021.01 na Windows pak spadne u souborů, které načítají
+další soubory knihovny (`cube.scad`, `all.scad`).
 
 Pak v kterémkoli modelu připojte jen soubory, které používáte (viz
 tabulky), nebo celou složku najednou:
@@ -125,7 +129,7 @@ use <OpenscadPrintLib/holes/counterbore.scad>
 use <OpenscadPrintLib/holes/all.scad>
 ```
 
-Knihovnu mějte jen v jednom klonu s odkazem, do projektů ji nekopírujte.
+Knihovnu mějte jen v jednom klonu, do projektů ji nekopírujte.
 
 ### Otvory
 
