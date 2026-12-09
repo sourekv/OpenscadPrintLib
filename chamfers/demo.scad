@@ -17,5 +17,20 @@ translate([0, 30, 0]) difference() {
     translate([0, 20, 12]) chamfer_edge(30, 4);
 }
 
+// the three edge chamfer types on the top back edges of plain blocks:
+// equal distance 4, two distances 6 / 2, distance 4 at 30 degrees
+translate([80, 30, 0]) difference() {
+    cube([20, 20, 12]);
+    translate([0, 20, 12]) chamfer_edge(20, 4);
+}
+translate([105, 30, 0]) difference() {
+    cube([20, 20, 12]);
+    translate([0, 20, 12]) chamfer_edge(20, d1 = 6, d2 = 2);
+}
+translate([130, 30, 0]) difference() {
+    cube([20, 20, 12]);
+    translate([0, 20, 12]) chamfer_edge(20, d = 4, angle = 30);
+}
+
 // 2D outline with cut corners
 translate([40, 30, 0]) linear_extrude(height = 2) chamfered_rect([30, 20], 5);
