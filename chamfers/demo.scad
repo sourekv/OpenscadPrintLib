@@ -32,5 +32,12 @@ translate([130, 30, 0]) difference() {
     translate([0, 20, 12]) chamfer_edge(20, d = 4, angle = 30);
 }
 
+// the three chamfer types on whole boxes (top edges):
+// equal 3, two distances 5 in / 1.5 down, 4 in at 30 degrees;
+// bottom 1 in / 2 up (steeper than 45 degrees, prints without supports)
+translate([0, 60, 0]) chamfered_cube([30, 20, 12], 3);
+translate([40, 60, 0]) chamfered_cube([30, 20, 12], [5, 1.5], [1, 2]);
+translate([80, 60, 0]) chamfered_cube([30, 20, 12], 4, 0, angle = 30);
+
 // 2D outline with cut corners
 translate([40, 30, 0]) linear_extrude(height = 2) chamfered_rect([30, 20], 5);

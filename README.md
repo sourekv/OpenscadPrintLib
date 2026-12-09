@@ -64,9 +64,9 @@ OpenSCAD, or print it to tune the clearances for your printer.
 
 | File in `chamfers/` | Module | Use |
 |---|---|---|
-| `extrude.scad` | `chamfered_extrude(h, c, c_bottom)` | extrudes a convex 2D shape with 45° chamfers on the top and bottom edges (`c_bottom = 0`: sharp on the bed) |
+| `extrude.scad` | `chamfered_extrude(h, c, c_bottom, angle, angle_bottom)` | extrudes a convex 2D shape with chamfered top and bottom edges; each chamfer: `c = 2` (45°), `c = [in, down]` (two distances) or `c = 3, angle = 30` (distance and angle to the face); `c_bottom = 0`: sharp on the bed |
 | `rect.scad` | `chamfered_rect(size, c, center)` | 2D rectangle with cut corners |
-| `cube.scad` | `chamfered_cube(size, c, c_bottom, center)` | box with all edges chamfered |
+| `cube.scad` | `chamfered_cube(size, c, c_bottom, center, angle, angle_bottom)` | box with all edges chamfered; top and bottom chamfers as above, vertical edges 45° |
 | `edge.scad` | `chamfer_edge(l, c)`, `chamfer_edge(l, d1 =, d2 =)`, `chamfer_edge(l, d =, angle =)` | negative: chamfers one edge of an existing part; three types: 45° / equal distance `c`, asymmetric (two distances `d1` on the top face, `d2` on the side face), distance and angle (`d` on the top face, `angle` to it) |
 
 ### Fillets
@@ -150,9 +150,9 @@ v OpenSCADu, nebo ho vytiskněte a podle něj doladíte vůle pro svou tiskárnu
 
 | Soubor v `chamfers/` | Modul | Použití |
 |---|---|---|
-| `extrude.scad` | `chamfered_extrude(h, c, c_bottom)` | vytáhne konvexní 2D tvar se zkosením 45° na horních a spodních hranách (`c_bottom = 0`: ostrá hrana na podložce) |
+| `extrude.scad` | `chamfered_extrude(h, c, c_bottom, angle, angle_bottom)` | vytáhne konvexní 2D tvar se zkosenými horními a spodními hranami; každé zkosení: `c = 2` (45°), `c = [dovnitř, dolů]` (dvě vzdálenosti) nebo `c = 3, angle = 30` (vzdálenost a úhel k ploše); `c_bottom = 0`: ostrá hrana na podložce |
 | `rect.scad` | `chamfered_rect(size, c, center)` | 2D obdélník se seříznutými rohy |
-| `cube.scad` | `chamfered_cube(size, c, c_bottom, center)` | kvádr se zkosenými hranami |
+| `cube.scad` | `chamfered_cube(size, c, c_bottom, center, angle, angle_bottom)` | kvádr se zkosenými hranami; horní a spodní zkosení jako výše, svislé hrany 45° |
 | `edge.scad` | `chamfer_edge(l, c)`, `chamfer_edge(l, d1 =, d2 =)`, `chamfer_edge(l, d =, angle =)` | negativ: zkosí jednu hranu hotového dílu; tři typy: 45° / stejné vzdálenosti `c`, nesouměrné (dvě vzdálenosti, `d1` po horní ploše, `d2` po boční), vzdálenost a úhel (`d` po horní ploše, `angle` k ní) |
 
 ### Zaoblení
