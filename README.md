@@ -4,12 +4,16 @@
 
 ## English
 
-OpenSCAD helpers for 3D printing. First part: modules for holes that print on an FDM printer without supports:
-counterbores and countersinks opening on the bed side, horizontal holes,
-nut pockets.
+OpenSCAD helpers for 3D printing on an FDM printer, designed to print
+without supports:
 
-Each kind of helper has its own folder (now `holes/`); inside it, one file per
-type, `all.scad` with everything and `demo.scad` as a test model.
+- `holes/` - counterbores and countersinks opening on the bed side,
+  horizontal holes, nut pockets
+- `chamfers/` - 45° chamfered edges and corners
+- `fillets/` - rounded edges and corners
+
+Each kind of helper has its own folder; inside it, one file per type,
+`all.scad` with everything and `demo.scad` as a test model.
 
 ### Install
 
@@ -27,8 +31,8 @@ On Linux and macOS use `ln -s`. The library folder is:
 - Linux: `~/.local/share/OpenSCAD/libraries/OpenscadPrintLib`
 - macOS: `~/Documents/OpenSCAD/libraries/OpenscadPrintLib`
 
-Then in any model attach only the hole types you use (one file each, see
-the table), or all of them at once:
+Then in any model attach only the files you use (see the tables), or a whole
+folder at once:
 
 ```
 use <OpenscadPrintLib/holes/counterbore.scad>
@@ -37,9 +41,9 @@ use <OpenscadPrintLib/holes/all.scad>
 
 Keep one clone of the library and link it; do not copy it into projects.
 
-### Modules
+### Holes
 
-All modules are negatives: subtract them with `difference()`.
+All hole modules are negatives: subtract them with `difference()`.
 
 | File in `holes/` | Module | Use |
 |---|---|---|
@@ -56,6 +60,28 @@ of it, so the bridge layers fall on slicer layers.
 `holes/demo.scad` is a test block with every hole type: open it in
 OpenSCAD, or print it to tune the clearances for your printer.
 
+### Chamfers
+
+| File in `chamfers/` | Module | Use |
+|---|---|---|
+| `extrude.scad` | `chamfered_extrude(h, c, c_bottom)` | extrudes a convex 2D shape with 45° chamfers on the top and bottom edges (`c_bottom = 0`: sharp on the bed) |
+| `rect.scad` | `chamfered_rect(size, c, center)` | 2D rectangle with cut corners |
+| `cube.scad` | `chamfered_cube(size, c, c_bottom, center)` | box with all edges chamfered |
+| `edge.scad` | `chamfer_edge(l, c, center)` | negative: chamfers one edge of an existing part |
+
+### Fillets
+
+| File in `fillets/` | Module | Use |
+|---|---|---|
+| `extrude.scad` | `rounded_extrude(h, r, bottom)` | extrudes a convex 2D shape with rounded top edges; bottom edges `"chamfer"` (default, 45°, no supports), `"round"` or `"sharp"` |
+| `rect.scad` | `rounded_rect(size, r, center)` | 2D rectangle with rounded corners |
+| `cube.scad` | `rounded_cube(size, r, bottom, center)` | box with rounded edges, bottom as above |
+| `edge.scad` | `fillet_edge(l, r, center)` | negative: rounds one edge of an existing part (not a bottom edge: use `chamfer_edge` there) |
+
+The extrude modules use `hull()`: give them convex shapes, split concave
+ones into convex parts. Edge negatives lie along X with the material on the
+-Y / -Z side; rotate and move them onto the edge.
+
 ### Credits
 
 `bridged_hole` follows the idea of
@@ -64,11 +90,16 @@ OpenSCAD, or print it to tune the clearances for your printer.
 
 ## Česky
 
-Pomůcky pro 3D tisk v OpenSCADu. První část: moduly na otvory, které se na FDM tiskárně vytisknou bez podpěr:
-válcová a kuželová zahloubení ze strany podložky, vodorovné otvory, kapsy na matice.
+Pomůcky pro 3D tisk v OpenSCADu na FDM tiskárně, navržené pro tisk bez
+podpěr:
 
-Každý druh pomůcek má svou složku (zatím `holes/`); v ní jeden soubor na
-každý typ, `all.scad` se vším a `demo.scad` jako zkušební model.
+- `holes/` - válcová a kuželová zahloubení ze strany podložky, vodorovné
+  otvory, kapsy na matice
+- `chamfers/` - zkosení hran a rohů pod 45°
+- `fillets/` - zaoblení hran a rohů
+
+Každý druh pomůcek má svou složku; v ní jeden soubor na každý typ,
+`all.scad` se vším a `demo.scad` jako zkušební model.
 
 ### Instalace
 
@@ -86,8 +117,8 @@ Na Linuxu a macOS použijte `ln -s`. Složka knihoven je:
 - Linux: `~/.local/share/OpenSCAD/libraries/OpenscadPrintLib`
 - macOS: `~/Documents/OpenSCAD/libraries/OpenscadPrintLib`
 
-Pak v kterémkoli modelu připojte jen typy otvorů, které používáte (každý
-má svůj soubor, viz tabulka), nebo všechny najednou:
+Pak v kterémkoli modelu připojte jen soubory, které používáte (viz
+tabulky), nebo celou složku najednou:
 
 ```
 use <OpenscadPrintLib/holes/counterbore.scad>
@@ -96,9 +127,9 @@ use <OpenscadPrintLib/holes/all.scad>
 
 Knihovnu mějte jen v jednom klonu s odkazem, do projektů ji nekopírujte.
 
-### Moduly
+### Otvory
 
-Všechny moduly jsou otvory: odečítají se přes `difference()`.
+Všechny moduly otvorů jsou negativy: odečítají se přes `difference()`.
 
 | Soubor v `holes/` | Modul | Použití |
 |---|---|---|
@@ -114,6 +145,28 @@ násobkem, aby mosty padly do vrstev.
 
 `holes/demo.scad` je zkušební blok se všemi typy otvorů: otevřete ho
 v OpenSCADu, nebo ho vytiskněte a podle něj doladíte vůle pro svou tiskárnu.
+
+### Zkosení
+
+| Soubor v `chamfers/` | Modul | Použití |
+|---|---|---|
+| `extrude.scad` | `chamfered_extrude(h, c, c_bottom)` | vytáhne konvexní 2D tvar se zkosením 45° na horních a spodních hranách (`c_bottom = 0`: ostrá hrana na podložce) |
+| `rect.scad` | `chamfered_rect(size, c, center)` | 2D obdélník se seříznutými rohy |
+| `cube.scad` | `chamfered_cube(size, c, c_bottom, center)` | kvádr se zkosenými hranami |
+| `edge.scad` | `chamfer_edge(l, c, center)` | negativ: zkosí jednu hranu hotového dílu |
+
+### Zaoblení
+
+| Soubor v `fillets/` | Modul | Použití |
+|---|---|---|
+| `extrude.scad` | `rounded_extrude(h, r, bottom)` | vytáhne konvexní 2D tvar se zaoblenými horními hranami; spodní hrany `"chamfer"` (výchozí, 45°, bez podpěr), `"round"` nebo `"sharp"` |
+| `rect.scad` | `rounded_rect(size, r, center)` | 2D obdélník se zaoblenými rohy |
+| `cube.scad` | `rounded_cube(size, r, bottom, center)` | kvádr se zaoblenými hranami, spodek jako výše |
+| `edge.scad` | `fillet_edge(l, r, center)` | negativ: zaoblí jednu hranu hotového dílu (ne spodní hranu, tam `chamfer_edge`) |
+
+Moduly pro vytažení používají `hull()`: dávejte jim konvexní tvary, nekonvexní
+rozdělte na konvexní části. Negativy pro hrany leží podél osy X a materiál je
+na straně -Y / -Z; natočte je a posuňte na hranu.
 
 ### Poděkování
 
