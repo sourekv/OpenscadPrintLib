@@ -59,3 +59,6 @@ block(1, 3, "hex_nut_trap_top") translate([0, 0, h + e])
     hex_nut_trap("top", l = h + 2 * e, layer_h = layer_h);
 block(2, 3, "hex_nut_trap_side") translate([0, -b / 2 - e, h / 2]) rotate([0, 0, 90])
     hex_nut_trap("side", l = b + 2 * e, layer_h = layer_h);
+// optional lead-in (off by default): only on a face perpendicular to the opening
+block(3, 3, "hex_nut_trap_top_lead_in") translate([0, 0, h + e])
+    hex_nut_trap("top", c = 0.5, l = h + 2 * e, layer_h = layer_h);
