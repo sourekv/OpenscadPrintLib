@@ -9,7 +9,11 @@ py = 35;               // spacing in Y (gap = py - size.y)
 
 // For the README previews (render_previews.ps1): only = name of one piece.
 only = "all";
-module piece(name) if (only == "all" || only == name) children();
+// (a single piece goes through a dummy difference, so every preview gets the
+// same render colour as the pieces made by subtraction)
+module piece(name)
+    if (only == name) difference() { children(); translate([1000, 0, 0]) cube(0.01); }
+    else if (only == "all") children();
 
 // piece centred on its grid cell in XY, bottom on the bed
 module cell(col, row) translate([col * px, -row * py, 0]) children();
