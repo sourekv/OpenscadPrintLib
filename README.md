@@ -68,8 +68,10 @@ OpenSCAD, or print it to tune the clearances for your printer.
 ![holes/demo.scad end face: nut traps "side" and "top"](previews/holes_demo_end.png)
 
 Sections of `bridged_hole` (left `"tangent"`, right `"diamond"`) and of
-`nut_pocket` at nut height (`"hex"`, `"square"`, the nut slides in from the
-top of the picture):
+`nut_pocket` (`"hex"`, `"square"`): `orient = "lying"` at nut height, the nut
+slides in from the top of the picture; `orient = "standing"` seen along the
+bolt, through the nut (it drops in from the top face) and through the bolt
+hole next to it:
 
 ![bridged_hole sections](previews/bridged_hole_sections.png)
 ![nut_pocket sections](previews/nut_pocket_sections.png)
@@ -180,8 +182,9 @@ v OpenSCADu, nebo ho vytiskněte a podle něj doladíte vůle pro svou tiskárnu
 ![holes/demo.scad čelo: kapsy "side" a "top"](previews/holes_demo_end.png)
 
 Řezy `bridged_hole` (vlevo `"tangent"`, vpravo `"diamond"`) a `nut_pocket`
-ve výšce matice (`"hex"`, `"square"`, matice se zasouvá od horního okraje
-obrázku):
+(`"hex"`, `"square"`): `orient = "lying"` ve výšce matice, matice se zasouvá
+od horního okraje obrázku; `orient = "standing"` při pohledu ve směru šroubu,
+řez maticí (vkládá se shora) a otvorem pro šroub vedle ní:
 
 ![řezy bridged_hole](previews/bridged_hole_sections.png)
 ![řezy nut_pocket](previews/nut_pocket_sections.png)
