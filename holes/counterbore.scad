@@ -20,6 +20,7 @@
 //   https://hydraraptor.blogspot.com/2014/03/buried-nuts-and-hanging-holes.html
 // Angus, Maker's Muse, 2023, https://www.youtube.com/watch?v=KBuWcT8XkhA
 // and printed parts of Prusa Research printers, where Angus picked it up.
+// The original author of the technique is not known.
 module bridged_counterbore(d_small, d_large, h_large, h_total, layer_h = 0.2, rot = 0, fn = 48) {
     rotate([0, 0, rot]) union() {
         cylinder(h = h_large, d = d_large, $fn = fn);

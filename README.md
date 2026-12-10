@@ -95,7 +95,8 @@ technique, an old community trick, as described by nophead (Chris Palmer) in
 [Buried nuts and hanging holes](https://hydraraptor.blogspot.com/2014/03/buried-nuts-and-hanging-holes.html)
 (2014) and by Angus of Maker's Muse in
 [a video](https://www.youtube.com/watch?v=KBuWcT8XkhA) (2023), who picked it
-up from printed parts of Prusa Research printers.
+up from printed parts of Prusa Research printers. The original author of the
+technique is not known.
 
 ## Česky
 
@@ -191,7 +192,8 @@ Palmer) v článku
 [Buried nuts and hanging holes](https://hydraraptor.blogspot.com/2014/03/buried-nuts-and-hanging-holes.html)
 (2014) a Angus z Maker's Muse ve
 [videu](https://www.youtube.com/watch?v=KBuWcT8XkhA) (2023), který ji převzal
-z tištěných dílů tiskáren Prusa Research.
+z tištěných dílů tiskáren Prusa Research. Původního autora techniky neumíme
+určit.
 
 ## License
 
