@@ -9,7 +9,7 @@
 // Lead-in chamfer c (45 degrees, default 0.5) widens the mouth where the nut
 // goes in; c = 0: none. The lead-in is built square to the pocket axis: use
 // it only where the mouth is on a flat face perpendicular to that axis. On a
-// sloped face it comes out lopsided, so use c = 0 there.
+// sloped face it comes out lopsided and does not look good: use c = 0 there.
 
 use <bridged_hole.scad>
 
