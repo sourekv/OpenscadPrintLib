@@ -71,22 +71,29 @@ module hex_nut_trap(style = "bottom", af = 5.7, h = 2.6, c = 0.5, d = 3.4, l = 1
     }
 }
 
-// Nut pocket opening sideways (+Y): the nut slides in from the side face at
-// y = open_len. Bolt axis along Z through the origin, nut centred at z = 0,
-// bolt hole from z = -l/2 to l/2 with hanging-hole bridge layers on the
-// pocket roof. Print with the bolt axis vertical.
+// Nut pocket with a slot: the nut slides in through the slot (length open_len
+// from the bolt axis to the outer face). Nut centred at the origin, bolt hole
+// of total length l centred on it. Two orientations (orient):
+//   "lying" (default) - nut lying flat, bolt axis vertical (Z), slot opening
+//       sideways (+Y). Hanging-hole bridge layers on the pocket roof.
+//   "standing" - nut standing, bolt axis horizontal (X), slot opening up
+//       (+Z): the nut drops in from the top face. Bolt hole as bridged_hole
+//       ("tangent") on both sides of the nut.
+// Two nut shapes (style):
 //   "hex" (default) - hex nut M3 DIN 934 (5.5 x 2.4): s = 5.7 across flats,
 //       t = 2.6; flats face the slot walls, so the nut cannot turn.
 //       Lead-in c on the slot mouth.
 //   "square" - square nut DIN 562 M3 (5.5 x 1.8): s = 5.8, t = 2.2; no
 //       lead-in (c is ignored).
-// Other sizes: pass s (across flats / side) and t. t should be a multiple of
-// 2 * layer_h with the nut centre on a layer boundary, so the bridges fall on
-// layers.
+// Other sizes: pass s (across flats / side) and t. "lying": t should be a
+// multiple of 2 * layer_h with the nut centre on a layer boundary, so the
+// bridges fall on layers.
 module nut_pocket(style = "hex", s = undef, t = undef, open_len = 10, c = 0.5, d = 3.4,
-                  l = 10, layer_h = 0.2) {
+                  l = 10, layer_h = 0.2, orient = "lying") {
     assert(style == "hex" || style == "square",
            "nut_pocket: style must be \"hex\" or \"square\"");
+    assert(orient == "lying" || orient == "standing",
+           "nut_pocket: orient must be \"lying\" or \"standing\"");
     ss = is_undef(s) ? (style == "hex" ? 5.7 : 5.8) : s;
     tt = is_undef(t) ? (style == "hex" ? 2.6 : 2.2) : t;
     module outline() {
@@ -94,11 +101,23 @@ module nut_pocket(style = "hex", s = undef, t = undef, open_len = 10, c = 0.5, d
         else translate([-ss / 2, -ss / 2]) square([ss, ss / 2]);
         translate([-ss / 2, 0]) square([ss, open_len]);
     }
-    translate([0, 0, -tt / 2]) linear_extrude(height = tt) outline();
-    if (style == "hex" && c > 0)
-        translate([0, open_len, 0]) rotate([90, 0, 0])
-            nut_lead_in(c) { square([ss + 2 * c, tt + 2 * c], center = true); square([ss, tt], center = true); }
-    translate([0, 0, tt / 2]) nut_hanging_layers(d, layer_h) outline();
-    translate([0, 0, tt / 2 + 2 * layer_h - np_e]) cylinder(d = d, h = l / 2 - tt / 2 - 2 * layer_h + np_e, $fn = 48);
-    translate([0, 0, -l / 2]) cylinder(d = d, h = l / 2 - tt / 2 + np_e, $fn = 48);
+    // the pocket in the "lying" frame: bolt along Z, slot toward +Y
+    module pocket() {
+        translate([0, 0, -tt / 2]) linear_extrude(height = tt) outline();
+        if (style == "hex" && c > 0)
+            translate([0, open_len, 0]) rotate([90, 0, 0])
+                nut_lead_in(c) { square([ss + 2 * c, tt + 2 * c], center = true); square([ss, tt], center = true); }
+    }
+    if (orient == "lying") {
+        pocket();
+        translate([0, 0, tt / 2]) nut_hanging_layers(d, layer_h) outline();
+        translate([0, 0, tt / 2 + 2 * layer_h - np_e]) cylinder(d = d, h = l / 2 - tt / 2 - 2 * layer_h + np_e, $fn = 48);
+        translate([0, 0, -l / 2]) cylinder(d = d, h = l / 2 - tt / 2 + np_e, $fn = 48);
+    } else {
+        // (x, y, z) -> (z, x, y): bolt Z -> X, slot +Y -> +Z, nut width X -> Y
+        multmatrix([[0, 0, 1, 0], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1]]) pocket();
+        translate([tt / 2 - np_e, 0, 0]) bridged_hole(d, l / 2 - tt / 2 + np_e, layer_h, center = false);
+        mirror([1, 0, 0])
+            translate([tt / 2 - np_e, 0, 0]) bridged_hole(d, l / 2 - tt / 2 + np_e, layer_h, center = false);
+    }
 }

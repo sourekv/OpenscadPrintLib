@@ -6,7 +6,7 @@ use <all.scad>
 layer_h = 0.2;   // your slicer layer height
 
 difference() {
-    translate([-100, -12, 0]) cube([155, 24, 14]);
+    translate([-100, -12, 0]) cube([190, 24, 14]);
 
     // hex nut traps M3 DIN 934 with their bolt holes and lead-in chamfers:
     // "side" from the end face (bolt along X), "top" from the top face,
@@ -31,4 +31,9 @@ difference() {
     translate([15, 0, 7]) rotate([0, 0, 90]) bridged_hole(6, 30, layer_h);
     translate([30, 0, 7]) rotate([0, 0, 90]) bridged_hole(6, 30, layer_h, style = "diamond");
     translate([45, 0, 7]) rotate([0, 0, 90]) teardrop_hole(6, 30);
+
+    // standing nut pockets (bolt along X, the nut drops in from the top face):
+    // hex nut M3 DIN 934 and square nut DIN 562
+    translate([65, 0, 7]) nut_pocket("hex", open_len = 7.01, l = 12, layer_h = layer_h, orient = "standing");
+    translate([80, 0, 7]) nut_pocket("square", open_len = 7.01, l = 12, layer_h = layer_h, orient = "standing");
 }
