@@ -6,7 +6,7 @@
 // supports: where the bolt hole starts above a flat pocket roof, two one-layer
 // bridge cuts (slot d wide, then square d x d) make it a hanging hole, as in
 // bridged_counterbore. layer_h = slicer layer height.
-// Lead-in chamfer c (45 degrees, default 0.5) widens the mouth where the nut
+// Lead-in chamfer c (45 degrees, default 0.5; square nuts: none) widens the mouth where the nut
 // goes in; c = 0: none. The lead-in is built square to the pocket axis: use
 // it only where the mouth is on a flat face perpendicular to that axis. On a
 // sloped face it comes out lopsided and does not look good: use c = 0 there.
@@ -85,11 +85,12 @@ module hex_nut_trap(style = "bottom", af = 5.7, h = 2.6, c = 0.5, d = 3.4, l = 1
 //   "hex" (default) - hex nut M3 DIN 934 (5.5 x 2.4): s = 5.7 across flats,
 //       t = 2.6; flats face the slot walls, so the nut cannot turn.
 //   "square" - square nut DIN 562 M3 (5.5 x 1.8): s = 5.8, t = 2.2.
-// Both: lead-in c on the slot mouth (default 0.5, c = 0 none).
+// Lead-in c on the slot mouth: default 0.5 for "hex", none for "square";
+// pass c to set it (c = 0 none).
 // Other sizes: pass s (across flats / side) and t. "lying": t should be a
 // multiple of 2 * layer_h with the nut centre on a layer boundary, so the
 // bridges fall on layers.
-module nut_pocket(style = "hex", s = undef, t = undef, open_len = 10, c = 0.5, d = 3.4,
+module nut_pocket(style = "hex", s = undef, t = undef, open_len = 10, c = undef, d = 3.4,
                   l = 10, layer_h = 0.2, orient = "lying") {
     assert(style == "hex" || style == "square",
            "nut_pocket: style must be \"hex\" or \"square\"");
@@ -97,6 +98,7 @@ module nut_pocket(style = "hex", s = undef, t = undef, open_len = 10, c = 0.5, d
            "nut_pocket: orient must be \"lying\" or \"standing\"");
     ss = is_undef(s) ? (style == "hex" ? 5.7 : 5.8) : s;
     tt = is_undef(t) ? (style == "hex" ? 2.6 : 2.2) : t;
+    cc = is_undef(c) ? (style == "hex" ? 0.5 : 0) : c;   // square: no lead-in by default
     module outline() {
         if (style == "hex") rotate(30) nut_hex_2d(ss);            // corners toward +-Y
         else translate([-ss / 2, -ss / 2]) square([ss, ss / 2]);
@@ -105,9 +107,9 @@ module nut_pocket(style = "hex", s = undef, t = undef, open_len = 10, c = 0.5, d
     // the pocket in the "lying" frame: bolt along Z, slot toward +Y
     module pocket() {
         translate([0, 0, -tt / 2]) linear_extrude(height = tt) outline();
-        if (c > 0)
+        if (cc > 0)
             translate([0, open_len, 0]) rotate([90, 0, 0])
-                nut_lead_in(c) { square([ss + 2 * c, tt + 2 * c], center = true); square([ss, tt], center = true); }
+                nut_lead_in(cc) { square([ss + 2 * cc, tt + 2 * cc], center = true); square([ss, tt], center = true); }
     }
     if (orient == "lying") {
         pocket();
