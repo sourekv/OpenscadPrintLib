@@ -78,23 +78,23 @@ hole next to it:
 
 ### Chamfers
 
-| File in `chamfers/` | Module | Use |
-|---|---|---|
-| `extrude.scad` | `chamfered_extrude(h, c, c_bottom, angle, angle_bottom)` | extrudes a convex 2D shape with chamfered top and bottom edges; each chamfer: `c = 2` (45°), `c = [in, down]` (two distances) or `c = 3, angle = 30` (distance and angle to the face); `c_bottom = 0`: sharp on the bed |
-| `rect.scad` | `chamfered_rect(size, c, center)` | 2D rectangle with cut corners |
-| `cube.scad` | `chamfered_cube(size, c, c_bottom, center, angle, angle_bottom)` | box with all edges chamfered; top and bottom chamfers as above, vertical edges 45° |
-| `edge.scad` | `chamfer_edge(l, c)`, `chamfer_edge(l, d1 =, d2 =)`, `chamfer_edge(l, d =, angle =)` | negative: chamfers one edge of an existing part; three types: 45° / equal distance `c`, asymmetric (two distances `d1` on the top face, `d2` on the side face), distance and angle (`d` on the top face, `angle` to it) |
+| File in `chamfers/` | Module | Use | Preview |
+|---|---|---|---|
+| `extrude.scad` | `chamfered_extrude(h, c, c_bottom, angle, angle_bottom)` | extrudes a convex 2D shape with chamfered top and bottom edges; each chamfer: `c = 2` (45°), `c = [in, down]` (two distances) or `c = 3, angle = 30` (distance and angle to the face); `c_bottom = 0`: sharp on the bed | <img src="previews/chamfers/extrude.png" width="160" alt="extrude"> |
+| `rect.scad` | `chamfered_rect(size, c, center)` | 2D rectangle with cut corners | <img src="previews/chamfers/rect.png" width="160" alt="rect"> |
+| `cube.scad` | `chamfered_cube(size, c, c_bottom, center, angle, angle_bottom)` | box with all edges chamfered; top and bottom chamfers as above, vertical edges 45° | <img src="previews/chamfers/cube_45.png" width="160" alt="cube_45"><br><sub>45°</sub><br><img src="previews/chamfers/cube_two_distances.png" width="160" alt="cube_two_distances"><br><sub>two distances</sub><br><img src="previews/chamfers/cube_angle.png" width="160" alt="cube_angle"><br><sub>distance and angle</sub><br><img src="previews/chamfers/cube_sharp_bottom.png" width="160" alt="cube_sharp_bottom"><br><sub>sharp bottom</sub> |
+| `edge.scad` | `chamfer_edge(l, c)`, `chamfer_edge(l, d1 =, d2 =)`, `chamfer_edge(l, d =, angle =)` | negative: chamfers one edge of an existing part; three types: 45° / equal distance `c`, asymmetric (two distances `d1` on the top face, `d2` on the side face), distance and angle (`d` on the top face, `angle` to it) | <img src="previews/chamfers/edge_45.png" width="160" alt="edge_45"><br><sub>45°</sub><br><img src="previews/chamfers/edge_two_distances.png" width="160" alt="edge_two_distances"><br><sub>two distances</sub><br><img src="previews/chamfers/edge_angle.png" width="160" alt="edge_angle"><br><sub>distance and angle</sub> |
 
 ![chamfers/demo.scad](previews/chamfers_demo.png)
 
 ### Fillets
 
-| File in `fillets/` | Module | Use |
-|---|---|---|
-| `extrude.scad` | `rounded_extrude(h, r, bottom)` | extrudes a convex 2D shape with rounded top edges; bottom edges `"chamfer"` (default, 45°, no supports), `"round"` or `"sharp"` |
-| `rect.scad` | `rounded_rect(size, r, center)` | 2D rectangle with rounded corners |
-| `cube.scad` | `rounded_cube(size, r, bottom, center)` | box with rounded edges, bottom as above |
-| `edge.scad` | `fillet_edge(l, r, center)` | negative: rounds one edge of an existing part (not a bottom edge: use `chamfer_edge` there) |
+| File in `fillets/` | Module | Use | Preview |
+|---|---|---|---|
+| `extrude.scad` | `rounded_extrude(h, r, bottom)` | extrudes a convex 2D shape with rounded top edges; bottom edges `"chamfer"` (default, 45°, no supports), `"round"` or `"sharp"` | <img src="previews/fillets/extrude.png" width="160" alt="extrude"> |
+| `rect.scad` | `rounded_rect(size, r, center)` | 2D rectangle with rounded corners | <img src="previews/fillets/rect.png" width="160" alt="rect"> |
+| `cube.scad` | `rounded_cube(size, r, bottom, center)` | box with rounded edges, bottom as above | <img src="previews/fillets/cube_chamfer.png" width="160" alt="cube_chamfer"><br><sub>bottom "chamfer"</sub><br><img src="previews/fillets/cube_round.png" width="160" alt="cube_round"><br><sub>bottom "round"</sub><br><img src="previews/fillets/cube_sharp.png" width="160" alt="cube_sharp"><br><sub>bottom "sharp"</sub> |
+| `edge.scad` | `fillet_edge(l, r, center)` | negative: rounds one edge of an existing part (not a bottom edge: use `chamfer_edge` there) | <img src="previews/fillets/edge.png" width="160" alt="edge"> |
 
 ![fillets/demo.scad](previews/fillets_demo.png)
 
@@ -191,23 +191,23 @@ od horního okraje obrázku; `orient = "standing"` při pohledu ve směru šroub
 
 ### Zkosení
 
-| Soubor v `chamfers/` | Modul | Použití |
-|---|---|---|
-| `extrude.scad` | `chamfered_extrude(h, c, c_bottom, angle, angle_bottom)` | vytáhne konvexní 2D tvar se zkosenými horními a spodními hranami; každé zkosení: `c = 2` (45°), `c = [dovnitř, dolů]` (dvě vzdálenosti) nebo `c = 3, angle = 30` (vzdálenost a úhel k ploše); `c_bottom = 0`: ostrá hrana na podložce |
-| `rect.scad` | `chamfered_rect(size, c, center)` | 2D obdélník se seříznutými rohy |
-| `cube.scad` | `chamfered_cube(size, c, c_bottom, center, angle, angle_bottom)` | kvádr se zkosenými hranami; horní a spodní zkosení jako výše, svislé hrany 45° |
-| `edge.scad` | `chamfer_edge(l, c)`, `chamfer_edge(l, d1 =, d2 =)`, `chamfer_edge(l, d =, angle =)` | negativ: zkosí jednu hranu hotového dílu; tři typy: 45° / stejné vzdálenosti `c`, nesouměrné (dvě vzdálenosti, `d1` po horní ploše, `d2` po boční), vzdálenost a úhel (`d` po horní ploše, `angle` k ní) |
+| Soubor v `chamfers/` | Modul | Použití | Náhled |
+|---|---|---|---|
+| `extrude.scad` | `chamfered_extrude(h, c, c_bottom, angle, angle_bottom)` | vytáhne konvexní 2D tvar se zkosenými horními a spodními hranami; každé zkosení: `c = 2` (45°), `c = [dovnitř, dolů]` (dvě vzdálenosti) nebo `c = 3, angle = 30` (vzdálenost a úhel k ploše); `c_bottom = 0`: ostrá hrana na podložce | <img src="previews/chamfers/extrude.png" width="160" alt="extrude"> |
+| `rect.scad` | `chamfered_rect(size, c, center)` | 2D obdélník se seříznutými rohy | <img src="previews/chamfers/rect.png" width="160" alt="rect"> |
+| `cube.scad` | `chamfered_cube(size, c, c_bottom, center, angle, angle_bottom)` | kvádr se zkosenými hranami; horní a spodní zkosení jako výše, svislé hrany 45° | <img src="previews/chamfers/cube_45.png" width="160" alt="cube_45"><br><sub>45°</sub><br><img src="previews/chamfers/cube_two_distances.png" width="160" alt="cube_two_distances"><br><sub>dvě vzdálenosti</sub><br><img src="previews/chamfers/cube_angle.png" width="160" alt="cube_angle"><br><sub>vzdálenost a úhel</sub><br><img src="previews/chamfers/cube_sharp_bottom.png" width="160" alt="cube_sharp_bottom"><br><sub>ostrý spodek</sub> |
+| `edge.scad` | `chamfer_edge(l, c)`, `chamfer_edge(l, d1 =, d2 =)`, `chamfer_edge(l, d =, angle =)` | negativ: zkosí jednu hranu hotového dílu; tři typy: 45° / stejné vzdálenosti `c`, nesouměrné (dvě vzdálenosti, `d1` po horní ploše, `d2` po boční), vzdálenost a úhel (`d` po horní ploše, `angle` k ní) | <img src="previews/chamfers/edge_45.png" width="160" alt="edge_45"><br><sub>45°</sub><br><img src="previews/chamfers/edge_two_distances.png" width="160" alt="edge_two_distances"><br><sub>dvě vzdálenosti</sub><br><img src="previews/chamfers/edge_angle.png" width="160" alt="edge_angle"><br><sub>vzdálenost a úhel</sub> |
 
 ![chamfers/demo.scad](previews/chamfers_demo.png)
 
 ### Zaoblení
 
-| Soubor v `fillets/` | Modul | Použití |
-|---|---|---|
-| `extrude.scad` | `rounded_extrude(h, r, bottom)` | vytáhne konvexní 2D tvar se zaoblenými horními hranami; spodní hrany `"chamfer"` (výchozí, 45°, bez podpěr), `"round"` nebo `"sharp"` |
-| `rect.scad` | `rounded_rect(size, r, center)` | 2D obdélník se zaoblenými rohy |
-| `cube.scad` | `rounded_cube(size, r, bottom, center)` | kvádr se zaoblenými hranami, spodek jako výše |
-| `edge.scad` | `fillet_edge(l, r, center)` | negativ: zaoblí jednu hranu hotového dílu (ne spodní hranu, tam `chamfer_edge`) |
+| Soubor v `fillets/` | Modul | Použití | Náhled |
+|---|---|---|---|
+| `extrude.scad` | `rounded_extrude(h, r, bottom)` | vytáhne konvexní 2D tvar se zaoblenými horními hranami; spodní hrany `"chamfer"` (výchozí, 45°, bez podpěr), `"round"` nebo `"sharp"` | <img src="previews/fillets/extrude.png" width="160" alt="extrude"> |
+| `rect.scad` | `rounded_rect(size, r, center)` | 2D obdélník se zaoblenými rohy | <img src="previews/fillets/rect.png" width="160" alt="rect"> |
+| `cube.scad` | `rounded_cube(size, r, bottom, center)` | kvádr se zaoblenými hranami, spodek jako výše | <img src="previews/fillets/cube_chamfer.png" width="160" alt="cube_chamfer"><br><sub>spodek "chamfer"</sub><br><img src="previews/fillets/cube_round.png" width="160" alt="cube_round"><br><sub>spodek "round"</sub><br><img src="previews/fillets/cube_sharp.png" width="160" alt="cube_sharp"><br><sub>spodek "sharp"</sub> |
+| `edge.scad` | `fillet_edge(l, r, center)` | negativ: zaoblí jednu hranu hotového dílu (ne spodní hranu, tam `chamfer_edge`) | <img src="previews/fillets/edge.png" width="160" alt="edge"> |
 
 ![fillets/demo.scad](previews/fillets_demo.png)
 

@@ -34,6 +34,20 @@ foreach ($v in $variants) {
         "--camera=0,0,0,70,0,55,0", "-D", "only=`"$v`"", "-D", "cut=true") + $common + @($holes))
 }
 
+# chamfers and fillets: one picture per piece (README table rows)
+$pieces = @{
+    chamfers = "cube_45", "cube_two_distances", "cube_angle", "cube_sharp_bottom",
+        "extrude", "rect", "edge_45", "edge_two_distances", "edge_angle"
+    fillets  = "cube_chamfer", "cube_round", "cube_sharp", "extrude", "edge", "rect"
+}
+foreach ($d in $pieces.Keys) {
+    New-Item -ItemType Directory -Force (Join-Path $out $d) | Out-Null
+    foreach ($v in $pieces[$d]) {
+        Invoke-Scad (@("-o", (Join-Path $out "$d\$v.png"), "--render", "--imgsize=480,360",
+            "--camera=0,0,0,55,0,25,0", "-D", "only=`"$v`"") + $common + @((Join-Path $PSScriptRoot "$d\demo.scad")))
+    }
+}
+
 # 2D cross-sections, seen from above
 foreach ($s in "bridged_hole_sections", "nut_pocket_sections") {
     Invoke-Scad (@("-o", (Join-Path $out "$s.png"), "--render", "--imgsize=900,700",
