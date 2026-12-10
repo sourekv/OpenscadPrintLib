@@ -5,7 +5,7 @@
 //     use <OpenscadPrintLib/holes/countersink.scad>   countersink_bed
 //     use <OpenscadPrintLib/holes/bridged_hole.scad>  bridged_hole, bridged_hole_2d
 //     use <OpenscadPrintLib/holes/teardrop.scad>      teardrop_hole, teardrop_2d
-//     use <OpenscadPrintLib/holes/nut_pockets.scad>   square_nut_pocket, hex_nut_trap
+//     use <OpenscadPrintLib/holes/nut_pockets.scad>   nut_pocket, hex_nut_trap
 // or all of them through this file:
 //     use <OpenscadPrintLib/holes/all.scad>
 //

@@ -53,8 +53,8 @@ All hole modules are negatives: subtract them with `difference()`.
 | `countersink.scad` | `countersink_bed(d_head, d_hole, h_total, sink)` | 90° countersink on the bed side (45° overhang) |
 | `bridged_hole.scad` | `bridged_hole(d, l, layer_h, k, center, style)` | horizontal round hole with a one-layer bridge on top; `style = "tangent"` (default: 45° lines tangent to the circle, no overhang flatter than 45°) or `"diamond"` (narrower bridge after gregsaun, `k` sets its width) |
 | `teardrop.scad` | `teardrop_hole(d, l, flat)` | horizontal hole as a teardrop (45° point on top) |
-| `nut_pockets.scad` | `square_nut_pocket(s, t, open_len)` | pocket for a square nut (DIN 562), opening sideways |
-| `nut_pockets.scad` | `hex_nut_trap(af, h)` | hex nut trap, vertical bolt |
+| `nut_pockets.scad` | `nut_pocket(style, s, t, open_len)` | nut pocket opening sideways, the nut slides in from the side; `style = "hex"` (default, hex nut M3 DIN 934, 5.5 x 2.4) or `"square"` (square nut DIN 562, 5.5 x 1.8); other sizes through `s` and `t` |
+| `nut_pockets.scad` | `hex_nut_trap(af, h)` | hex nut trap, vertical bolt, nut on the bed side |
 
 `layer_h` must equal the slicer layer height, and `h_large` must be a multiple
 of it, so the bridge layers fall on slicer layers.
@@ -149,8 +149,8 @@ Všechny moduly otvorů jsou negativy: odečítají se přes `difference()`.
 | `countersink.scad` | `countersink_bed(d_head, d_hole, h_total, sink)` | kuželové zahloubení 90° ze strany podložky (převis 45°) |
 | `bridged_hole.scad` | `bridged_hole(d, l, layer_h, k, center, style)` | vodorovný kulatý otvor s mostem jedné vrstvy nahoře; `style = "tangent"` (výchozí, tečný: přímky 45° tečné ke kružnici, žádný převis plošší než 45°) nebo `"diamond"` (kosočtverec: užší most podle gregsaun, šířku řídí `k`) |
 | `teardrop.scad` | `teardrop_hole(d, l, flat)` | vodorovný otvor jako kapka (špička 45° nahoře) |
-| `nut_pockets.scad` | `square_nut_pocket(s, t, open_len)` | kapsa na čtvercovou matici (DIN 562), otevřená do boku |
-| `nut_pockets.scad` | `hex_nut_trap(af, h)` | kapsa na šestihrannou matici, svislý šroub |
+| `nut_pockets.scad` | `nut_pocket(style, s, t, open_len)` | kapsa na matici otevřená do boku, matice se zasouvá z boku; `style = "hex"` (výchozí, šestihranná matice M3 DIN 934, 5,5 x 2,4) nebo `"square"` (čtvercová matice DIN 562, 5,5 x 1,8); jiné velikosti přes `s` a `t` |
+| `nut_pockets.scad` | `hex_nut_trap(af, h)` | kapsa na šestihrannou matici, svislý šroub, matice ze strany podložky |
 
 `layer_h` musí odpovídat výšce vrstvy ve sliceru a `h_large` musí být jejím
 násobkem, aby mosty padly do vrstev.

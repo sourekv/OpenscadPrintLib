@@ -6,7 +6,7 @@ use <all.scad>
 layer_h = 0.2;   // your slicer layer height
 
 difference() {
-    translate([-40, -12, 0]) cube([95, 24, 14]);
+    translate([-55, -12, 0]) cube([110, 24, 14]);
 
     // bed side: counterbore with two bridge layers (M3 socket head)
     translate([-30, 0, -0.01]) bridged_counterbore(3.4, 6.2, 3.4, 14.02, layer_h);
@@ -14,9 +14,12 @@ difference() {
     // bed side: 90-degree countersink (M3 countersunk head)
     translate([-15, 0, -0.01]) countersink_bed(6.6, 3.4, 14.02);
 
-    // vertical bolt hole with a square nut pocket opening toward +Y
+    // vertical bolt holes with nut pockets opening toward +Y:
+    // hex nut M3 DIN 934 ("hex", default) and square nut DIN 562 ("square")
+    translate([-45, 0, -0.01]) cylinder(d = 3.4, h = 14.02, $fn = 48);
+    translate([-45, 0, 7]) nut_pocket("hex", open_len = 13);
     translate([0, 0, -0.01]) cylinder(d = 3.4, h = 14.02, $fn = 48);
-    translate([0, 0, 7]) square_nut_pocket();
+    translate([0, 0, 7]) nut_pocket("square", open_len = 13);
 
     // horizontal holes across the block (axis along Y):
     // bridged hole "tangent" (default) and "diamond", teardrop
