@@ -13,7 +13,8 @@ without supports:
 - `fillets/` - rounded edges and corners
 
 Each kind of helper has its own folder; inside it, one file per type,
-`all.scad` with everything and `demo.scad` as a test model.
+`all.scad` with everything and `demo.scad` as a test model. The pictures in
+`previews/` are made by `render_previews.ps1`.
 
 ### Install
 
@@ -62,6 +63,16 @@ of it, so the bridge layers fall on slicer layers.
 `holes/demo.scad` is a test block with every hole type: open it in
 OpenSCAD, or print it to tune the clearances for your printer.
 
+![holes/demo.scad from above, nut pocket side](previews/holes_demo_top.png)
+![holes/demo.scad from below, bed side](previews/holes_demo_bottom.png)
+
+Sections of `bridged_hole` (left `"tangent"`, right `"diamond"`) and of
+`nut_pocket` at nut height (`"hex"`, `"square"`, the nut slides in from the
+top of the picture):
+
+![bridged_hole sections](previews/bridged_hole_sections.png)
+![nut_pocket sections](previews/nut_pocket_sections.png)
+
 ### Chamfers
 
 | File in `chamfers/` | Module | Use |
@@ -71,6 +82,8 @@ OpenSCAD, or print it to tune the clearances for your printer.
 | `cube.scad` | `chamfered_cube(size, c, c_bottom, center, angle, angle_bottom)` | box with all edges chamfered; top and bottom chamfers as above, vertical edges 45° |
 | `edge.scad` | `chamfer_edge(l, c)`, `chamfer_edge(l, d1 =, d2 =)`, `chamfer_edge(l, d =, angle =)` | negative: chamfers one edge of an existing part; three types: 45° / equal distance `c`, asymmetric (two distances `d1` on the top face, `d2` on the side face), distance and angle (`d` on the top face, `angle` to it) |
 
+![chamfers/demo.scad](previews/chamfers_demo.png)
+
 ### Fillets
 
 | File in `fillets/` | Module | Use |
@@ -79,6 +92,8 @@ OpenSCAD, or print it to tune the clearances for your printer.
 | `rect.scad` | `rounded_rect(size, r, center)` | 2D rectangle with rounded corners |
 | `cube.scad` | `rounded_cube(size, r, bottom, center)` | box with rounded edges, bottom as above |
 | `edge.scad` | `fillet_edge(l, r, center)` | negative: rounds one edge of an existing part (not a bottom edge: use `chamfer_edge` there) |
+
+![fillets/demo.scad](previews/fillets_demo.png)
 
 The extrude modules use `hull()`: give them convex shapes, split concave
 ones into convex parts. Edge negatives lie along X with the material on the
@@ -109,7 +124,8 @@ podpěr:
 - `fillets/` - zaoblení hran a rohů
 
 Každý druh pomůcek má svou složku; v ní jeden soubor na každý typ,
-`all.scad` se vším a `demo.scad` jako zkušební model.
+`all.scad` se vším a `demo.scad` jako zkušební model. Obrázky v `previews/`
+vytváří `render_previews.ps1`.
 
 ### Instalace
 
@@ -158,6 +174,16 @@ násobkem, aby mosty padly do vrstev.
 `holes/demo.scad` je zkušební blok se všemi typy otvorů: otevřete ho
 v OpenSCADu, nebo ho vytiskněte a podle něj doladíte vůle pro svou tiskárnu.
 
+![holes/demo.scad shora, strana kapes na matice](previews/holes_demo_top.png)
+![holes/demo.scad zespodu, strana podložky](previews/holes_demo_bottom.png)
+
+Řezy `bridged_hole` (vlevo `"tangent"`, vpravo `"diamond"`) a `nut_pocket`
+ve výšce matice (`"hex"`, `"square"`, matice se zasouvá od horního okraje
+obrázku):
+
+![řezy bridged_hole](previews/bridged_hole_sections.png)
+![řezy nut_pocket](previews/nut_pocket_sections.png)
+
 ### Zkosení
 
 | Soubor v `chamfers/` | Modul | Použití |
@@ -167,6 +193,8 @@ v OpenSCADu, nebo ho vytiskněte a podle něj doladíte vůle pro svou tiskárnu
 | `cube.scad` | `chamfered_cube(size, c, c_bottom, center, angle, angle_bottom)` | kvádr se zkosenými hranami; horní a spodní zkosení jako výše, svislé hrany 45° |
 | `edge.scad` | `chamfer_edge(l, c)`, `chamfer_edge(l, d1 =, d2 =)`, `chamfer_edge(l, d =, angle =)` | negativ: zkosí jednu hranu hotového dílu; tři typy: 45° / stejné vzdálenosti `c`, nesouměrné (dvě vzdálenosti, `d1` po horní ploše, `d2` po boční), vzdálenost a úhel (`d` po horní ploše, `angle` k ní) |
 
+![chamfers/demo.scad](previews/chamfers_demo.png)
+
 ### Zaoblení
 
 | Soubor v `fillets/` | Modul | Použití |
@@ -175,6 +203,8 @@ v OpenSCADu, nebo ho vytiskněte a podle něj doladíte vůle pro svou tiskárnu
 | `rect.scad` | `rounded_rect(size, r, center)` | 2D obdélník se zaoblenými rohy |
 | `cube.scad` | `rounded_cube(size, r, bottom, center)` | kvádr se zaoblenými hranami, spodek jako výše |
 | `edge.scad` | `fillet_edge(l, r, center)` | negativ: zaoblí jednu hranu hotového dílu (ne spodní hranu, tam `chamfer_edge`) |
+
+![fillets/demo.scad](previews/fillets_demo.png)
 
 Moduly pro vytažení používají `hull()`: dávejte jim konvexní tvary, nekonvexní
 rozdělte na konvexní části. Negativy pro hrany leží podél osy X a materiál je
