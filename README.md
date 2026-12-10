@@ -51,7 +51,7 @@ All hole modules are negatives: subtract them with `difference()`.
 |---|---|---|
 | `counterbore.scad` | `bridged_counterbore(d_small, d_large, h_large, h_total, layer_h, rot)` | counterbore on the bed side; two bridge layers (slot, then square) above the wide bore, the hole stays open |
 | `countersink.scad` | `countersink_bed(d_head, d_hole, h_total, sink)` | 90° countersink on the bed side (45° overhang) |
-| `bridged_hole.scad` | `bridged_hole(d, l, layer_h, k)` | horizontal round hole with a one-layer bridge on top |
+| `bridged_hole.scad` | `bridged_hole(d, l, layer_h, k, center, style)` | horizontal round hole with a one-layer bridge on top; `style = "tangent"` (default: 45° lines tangent to the circle, no overhang flatter than 45°) or `"diamond"` (narrower bridge after gregsaun, `k` sets its width) |
 | `teardrop.scad` | `teardrop_hole(d, l, flat)` | horizontal hole as a teardrop (45° point on top) |
 | `nut_pockets.scad` | `square_nut_pocket(s, t, open_len)` | pocket for a square nut (DIN 562), opening sideways |
 | `nut_pockets.scad` | `hex_nut_trap(af, h)` | hex nut trap, vertical bolt |
@@ -86,7 +86,7 @@ ones into convex parts. Edge negatives lie along X with the material on the
 
 ### Credits
 
-`bridged_hole` follows the idea of
+`bridged_hole` in the `"diamond"` style follows the idea of
 [gregsaun/vertical_hole](https://github.com/gregsaun/vertical_hole)
 (Grégoire Saunier, MIT License), reimplemented here.
 
@@ -147,7 +147,7 @@ Všechny moduly otvorů jsou negativy: odečítají se přes `difference()`.
 |---|---|---|
 | `counterbore.scad` | `bridged_counterbore(d_small, d_large, h_large, h_total, layer_h, rot)` | válcové zahloubení ze strany podložky; nad širokým otvorem dvě vrstvy mostů (drážka, pak čtverec), otvor zůstane průchozí |
 | `countersink.scad` | `countersink_bed(d_head, d_hole, h_total, sink)` | kuželové zahloubení 90° ze strany podložky (převis 45°) |
-| `bridged_hole.scad` | `bridged_hole(d, l, layer_h, k)` | vodorovný kulatý otvor s mostem jedné vrstvy nahoře |
+| `bridged_hole.scad` | `bridged_hole(d, l, layer_h, k, center, style)` | vodorovný kulatý otvor s mostem jedné vrstvy nahoře; `style = "tangent"` (výchozí, tečný: přímky 45° tečné ke kružnici, žádný převis plošší než 45°) nebo `"diamond"` (kosočtverec: užší most podle gregsaun, šířku řídí `k`) |
 | `teardrop.scad` | `teardrop_hole(d, l, flat)` | vodorovný otvor jako kapka (špička 45° nahoře) |
 | `nut_pockets.scad` | `square_nut_pocket(s, t, open_len)` | kapsa na čtvercovou matici (DIN 562), otevřená do boku |
 | `nut_pockets.scad` | `hex_nut_trap(af, h)` | kapsa na šestihrannou matici, svislý šroub |
@@ -182,7 +182,7 @@ na straně -Y / -Z; natočte je a posuňte na hranu.
 
 ### Poděkování
 
-`bridged_hole` vychází z nápadu
+`bridged_hole` ve tvaru `"diamond"` vychází z nápadu
 [gregsaun/vertical_hole](https://github.com/gregsaun/vertical_hole)
 (Grégoire Saunier, licence MIT), zde napsaný znovu.
 
