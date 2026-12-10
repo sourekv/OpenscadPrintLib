@@ -6,7 +6,7 @@ use <../holes/nut_pockets.scad>
 
 for (i = [0:1]) translate([i * 14, 0]) {
     difference() {
-        translate([-6, -6]) square([12, 11]);
+        translate([-6, -6]) square([12, 12]);
         projection(cut = true) nut_pocket(["hex", "square"][i], open_len = 6);
         circle(d = 3.4, $fn = 48);
     }

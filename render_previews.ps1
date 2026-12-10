@@ -21,6 +21,9 @@ Invoke-Scad (@("-o", (Join-Path $out "holes_demo_top.png"), "--render", "--imgsi
     "--camera=0,0,0,55,0,200,0") + $common + @($holes))
 Invoke-Scad (@("-o", (Join-Path $out "holes_demo_bottom.png"), "--render", "--imgsize=1200,600",
     "--camera=0,0,0,130,0,340,0") + $common + @($holes))
+# holes: the end face with the side-entry nut trap ("side")
+Invoke-Scad (@("-o", (Join-Path $out "holes_demo_end.png"), "--render", "--imgsize=1200,600",
+    "--camera=-100,0,7,75,0,300,90") + $common[0] + @($holes))
 
 # 2D cross-sections, seen from above
 foreach ($s in "bridged_hole_sections", "nut_pocket_sections") {
