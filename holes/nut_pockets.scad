@@ -26,7 +26,17 @@ module nut_pocket(style = "hex", s = undef, t = undef, open_len = 10) {
 }
 
 // Hex nut trap, vertical bolt axis, nut flat on the bed side (no overhang).
+// Pocket from z = 0 (bed face) up to h.
 // M3 DIN 934: af = 5.7 across flats, h = 2.6 (with clearance).
-module hex_nut_trap(af = 5.7, h = 2.6) {
-    cylinder(d = af / cos(30), h = h, $fn = 6);
+// c = lead-in chamfer at the mouth (45 degrees, every flat c wider at z = 0),
+// helps the nut in; on the bed side it prints as a 45-degree overhang.
+// c = 0: plain hex pocket.
+module hex_nut_trap(af = 5.7, h = 2.6, c = 0.5) {
+    module hex(a) circle(d = a / cos(30), $fn = 6);
+    linear_extrude(height = h) hex(af);
+    if (c > 0)
+        hull() {
+            linear_extrude(height = 0.01) hex(af + 2 * c);
+            translate([0, 0, c]) linear_extrude(height = 0.01) hex(af);
+        }
 }
