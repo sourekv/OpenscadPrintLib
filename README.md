@@ -90,6 +90,13 @@ ones into convex parts. Edge negatives lie along X with the material on the
 [gregsaun/vertical_hole](https://github.com/gregsaun/vertical_hole)
 (Grégoire Saunier, MIT License), reimplemented here.
 
+`bridged_counterbore` uses the "hanging holes" or "sequential bridging"
+technique, an old community trick, as described by nophead (Chris Palmer) in
+[Buried nuts and hanging holes](https://hydraraptor.blogspot.com/2014/03/buried-nuts-and-hanging-holes.html)
+(2014) and by Angus of Maker's Muse in
+[a video](https://www.youtube.com/watch?v=KBuWcT8XkhA) (2023), who picked it
+up from printed parts of Prusa Research printers.
+
 ## Česky
 
 Pomůcky pro 3D tisk v OpenSCADu na FDM tiskárně, navržené pro tisk bez
@@ -177,6 +184,14 @@ na straně -Y / -Z; natočte je a posuňte na hranu.
 `bridged_hole` vychází z nápadu
 [gregsaun/vertical_hole](https://github.com/gregsaun/vertical_hole)
 (Grégoire Saunier, licence MIT), zde napsaný znovu.
+
+`bridged_counterbore` používá techniku zavěšených děr („hanging holes“,
+„sequential bridging“), starý trik z komunity, jak ji popsal nophead (Chris
+Palmer) v článku
+[Buried nuts and hanging holes](https://hydraraptor.blogspot.com/2014/03/buried-nuts-and-hanging-holes.html)
+(2014) a Angus z Maker's Muse ve
+[videu](https://www.youtube.com/watch?v=KBuWcT8XkhA) (2023), který ji převzal
+z tištěných dílů tiskáren Prusa Research.
 
 ## License
 

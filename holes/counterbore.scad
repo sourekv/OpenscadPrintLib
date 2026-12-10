@@ -14,6 +14,12 @@
 // h_large must be a multiple of layer_h (counted from the bed), otherwise the
 // bridge layers fall between slicer layers. rot turns the bridge directions.
 // Wide end at z = 0, narrow hole goes up to h_total.
+//
+// Known as "hanging holes" or "sequential bridging", an old community trick:
+// nophead (Chris Palmer), "Buried nuts and hanging holes", HydraRaptor blog, 2014,
+//   https://hydraraptor.blogspot.com/2014/03/buried-nuts-and-hanging-holes.html
+// Angus, Maker's Muse, 2023, https://www.youtube.com/watch?v=KBuWcT8XkhA
+// and printed parts of Prusa Research printers, where Angus picked it up.
 module bridged_counterbore(d_small, d_large, h_large, h_total, layer_h = 0.2, rot = 0, fn = 48) {
     rotate([0, 0, rot]) union() {
         cylinder(h = h_large, d = d_large, $fn = fn);
