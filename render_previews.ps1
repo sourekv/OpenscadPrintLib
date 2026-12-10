@@ -44,16 +44,14 @@ foreach ($d in $pieces.Keys) {
     New-Item -ItemType Directory -Force (Join-Path $out $d) | Out-Null
     $demo = Join-Path $PSScriptRoot "$d\demo.scad"
     foreach ($v in $pieces[$d]) {
-        $extra = @()
-        if ($d -eq "chamfers") {
-            # export what the chamfers cut away, then subtract it as a mesh,
-            # so the chamfer faces are drawn yellow
-            $rem = Join-Path ([IO.Path]::GetTempPath()) "openscadprintlib_remnant.stl"
-            Invoke-Scad @("-o", $rem, "-D", "only=`"$v`"", "-D", "part=`"remnant`"", $demo)
-            $extra = @("-D", "remnant_stl=`"$($rem -replace '\\', '/')`"")
-        }
+        # export what the chamfers or fillets cut away, then subtract it as a
+        # mesh, so the chamfer and fillet faces are drawn yellow
+        $rem = Join-Path ([IO.Path]::GetTempPath()) "openscadprintlib_remnant.stl"
+        Invoke-Scad @("-o", $rem, "-D", "only=`"$v`"", "-D", "part=`"remnant`"", $demo)
         Invoke-Scad (@("-o", (Join-Path $out "$d\$v.png"), "--render", "--imgsize=480,360",
-            "--camera=0,0,0,55,0,25,0", "-D", "only=`"$v`"") + $extra + $common + @($demo))
+            "--camera=0,0,0,55,0,25,0", "-D", "only=`"$v`"",
+            "-D", "remnant_stl=`"$($rem -replace '\\', '/')`"") + $common + @($demo))
+        Remove-Item $rem
     }
 }
 
