@@ -60,12 +60,12 @@ All hole modules are negatives: subtract them with `difference()`.
 `layer_h` must equal the slicer layer height, and `h_large` must be a multiple
 of it, so the bridge layers fall on slicer layers.
 
-`holes/demo.scad` is a test block with every hole type: open it in
-OpenSCAD, or print it to tune the clearances for your printer.
+`holes/demo.scad` has one test block per hole type, spaced apart (openings to
+the side face the front): open it in OpenSCAD, or print the blocks to tune
+the clearances for your printer.
 
-![holes/demo.scad from above, nut pocket side](previews/holes_demo_top.png)
+![holes/demo.scad from the front above](previews/holes_demo_top.png)
 ![holes/demo.scad from below, bed side](previews/holes_demo_bottom.png)
-![holes/demo.scad end face: nut traps "side" and "top"](previews/holes_demo_end.png)
 
 Sections of `bridged_hole` (left `"tangent"`, right `"diamond"`) and of
 `nut_pocket` (`"hex"`, `"square"`): `orient = "lying"` at nut height, the nut
@@ -174,12 +174,12 @@ Všechny moduly otvorů jsou negativy: odečítají se přes `difference()`.
 `layer_h` musí odpovídat výšce vrstvy ve sliceru a `h_large` musí být jejím
 násobkem, aby mosty padly do vrstev.
 
-`holes/demo.scad` je zkušební blok se všemi typy otvorů: otevřete ho
-v OpenSCADu, nebo ho vytiskněte a podle něj doladíte vůle pro svou tiskárnu.
+`holes/demo.scad` má pro každý typ otvoru samostatnou zkušební kostku
+s odstupem (otvory do boku míří dopředu): otevřete ho v OpenSCADu, nebo kostky
+vytiskněte a podle nich doladíte vůle pro svou tiskárnu.
 
-![holes/demo.scad shora, strana kapes na matice](previews/holes_demo_top.png)
+![holes/demo.scad zepředu shora](previews/holes_demo_top.png)
 ![holes/demo.scad zespodu, strana podložky](previews/holes_demo_bottom.png)
-![holes/demo.scad čelo: kapsy "side" a "top"](previews/holes_demo_end.png)
 
 Řezy `bridged_hole` (vlevo `"tangent"`, vpravo `"diamond"`) a `nut_pocket`
 (`"hex"`, `"square"`): `orient = "lying"` ve výšce matice, matice se zasouvá

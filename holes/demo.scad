@@ -1,39 +1,44 @@
 // holes/demo.scad - open this file in OpenSCAD (F5 preview, F6 render).
-// Test block with every hole type in this folder, in print orientation
-// (bottom of the block on the bed). Print it to tune clearances for your printer.
+// One test block per hole type, spaced apart, in print orientation (bottom of
+// each block on the bed). Print them to tune clearances for your printer.
+// Openings to the side face the front (-Y).
 use <all.scad>
 
 layer_h = 0.2;   // your slicer layer height
+b = 16;          // block size X and Y
+h = 12;          // block height
+pitch = 30;      // block spacing (gap = pitch - b)
+e = 0.01;
 
-difference() {
-    translate([-100, -12, 0]) cube([190, 24, 14]);
-
-    // hex nut traps M3 DIN 934 with their bolt holes and lead-in chamfers:
-    // "side" from the end face (bolt along X), "top" from the top face,
-    // "bottom" (default) from the bed side
-    translate([-100.01, 0, 7]) hex_nut_trap("side", l = 12, layer_h = layer_h);
-    translate([-78, 0, 14.01]) hex_nut_trap("top", l = 14.02, layer_h = layer_h);
-    translate([-60, 0, -0.01]) hex_nut_trap("bottom", l = 14.02, layer_h = layer_h);
-
-    // bed side: counterbore with two bridge layers (M3 socket head)
-    translate([-30, 0, -0.01]) bridged_counterbore(3.4, 6.2, 3.4, 14.02, layer_h);
-
-    // bed side: 90-degree countersink (M3 countersunk head)
-    translate([-15, 0, -0.01]) countersink_bed(6.6, 3.4, 14.02);
-
-    // nut pockets opening toward +Y, with their bolt holes through the block:
-    // hex nut M3 DIN 934 ("hex", default, lead-in) and square nut DIN 562 ("square")
-    translate([-45, 0, 7]) nut_pocket("hex", open_len = 12.01, l = 14.04, layer_h = layer_h);
-    translate([0, 0, 7]) nut_pocket("square", open_len = 12.01, l = 14.04, layer_h = layer_h);
-
-    // horizontal holes across the block (axis along Y):
-    // bridged hole "tangent" (default) and "diamond", teardrop
-    translate([15, 0, 7]) rotate([0, 0, 90]) bridged_hole(6, 30, layer_h);
-    translate([30, 0, 7]) rotate([0, 0, 90]) bridged_hole(6, 30, layer_h, style = "diamond");
-    translate([45, 0, 7]) rotate([0, 0, 90]) teardrop_hole(6, 30);
-
-    // standing nut pockets (bolt along X, the nut drops in from the top face):
-    // hex nut M3 DIN 934 and square nut DIN 562
-    translate([65, 0, 7]) nut_pocket("hex", open_len = 7.01, l = 12, layer_h = layer_h, orient = "standing");
-    translate([80, 0, 7]) nut_pocket("square", open_len = 7.01, l = 12, layer_h = layer_h, orient = "standing");
+// block centred on [x, y] in XY, bottom on the bed; children = hole negatives
+// placed relative to the block centre at z = 0
+module block(col, row) {
+    translate([col * pitch, -row * pitch, 0]) difference() {
+        translate([-b / 2, -b / 2, 0]) cube([b, b, h]);
+        children();
+    }
 }
+
+// row 0: bed-side holes and horizontal holes
+block(0, 0) translate([0, 0, -e]) bridged_counterbore(3.4, 6.2, 3.4, h + 2 * e, layer_h);   // M3 socket head
+block(1, 0) translate([0, 0, -e]) countersink_bed(6.6, 3.4, h + 2 * e);                    // M3 countersunk
+block(2, 0) translate([0, 0, h / 2]) rotate([0, 0, 90]) bridged_hole(6, b + 2 * e, layer_h);  // "tangent"
+block(3, 0) translate([0, 0, h / 2]) rotate([0, 0, 90]) bridged_hole(6, b + 2 * e, layer_h, style = "diamond");
+block(4, 0) translate([0, 0, h / 2]) rotate([0, 0, 90]) teardrop_hole(6, b + 2 * e);
+
+// row 1: nut pockets with a slot (bolt hole included)
+// lying: slot to the front face; standing: slot to the top, bolt along X
+block(0, 1) translate([0, 0, h / 2]) rotate([0, 0, 180])
+    nut_pocket("hex", open_len = b / 2 + e, l = h + 2 * e, layer_h = layer_h);
+block(1, 1) translate([0, 0, h / 2]) rotate([0, 0, 180])
+    nut_pocket("square", open_len = b / 2 + e, l = h + 2 * e, layer_h = layer_h);
+block(2, 1) translate([0, 0, h / 2])
+    nut_pocket("hex", open_len = h / 2 + e, l = b + 2 * e, layer_h = layer_h, orient = "standing");
+block(3, 1) translate([0, 0, h / 2])
+    nut_pocket("square", open_len = h / 2 + e, l = b + 2 * e, layer_h = layer_h, orient = "standing");
+
+// row 2: hex nut traps M3 DIN 934 (nut entered along the bolt, bolt hole included)
+block(0, 2) translate([0, 0, -e]) hex_nut_trap("bottom", l = h + 2 * e, layer_h = layer_h);
+block(1, 2) translate([0, 0, h + e]) hex_nut_trap("top", l = h + 2 * e, layer_h = layer_h);
+block(2, 2) translate([0, -b / 2 - e, h / 2]) rotate([0, 0, 90])
+    hex_nut_trap("side", l = b + 2 * e, layer_h = layer_h);
