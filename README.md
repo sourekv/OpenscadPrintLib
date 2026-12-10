@@ -192,7 +192,7 @@ Palmer) v článku
 [Buried nuts and hanging holes](https://hydraraptor.blogspot.com/2014/03/buried-nuts-and-hanging-holes.html)
 (2014) a Angus z Maker's Muse ve
 [videu](https://www.youtube.com/watch?v=KBuWcT8XkhA) (2023), který ji převzal
-z tištěných dílů tiskáren Prusa Research. Původního autora techniky neumíme
+z tištěných dílů tiskáren Prusa Research. Původního autora techniky neumím
 určit.
 
 ## License
