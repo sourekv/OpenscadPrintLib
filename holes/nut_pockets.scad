@@ -82,9 +82,8 @@ module hex_nut_trap(style = "bottom", af = 5.7, h = 2.6, c = 0.5, d = 3.4, l = 1
 // Two nut shapes (style):
 //   "hex" (default) - hex nut M3 DIN 934 (5.5 x 2.4): s = 5.7 across flats,
 //       t = 2.6; flats face the slot walls, so the nut cannot turn.
-//       Lead-in c on the slot mouth.
-//   "square" - square nut DIN 562 M3 (5.5 x 1.8): s = 5.8, t = 2.2; no
-//       lead-in (c is ignored).
+//   "square" - square nut DIN 562 M3 (5.5 x 1.8): s = 5.8, t = 2.2.
+// Both: lead-in c on the slot mouth (default 0.5, c = 0 none).
 // Other sizes: pass s (across flats / side) and t. "lying": t should be a
 // multiple of 2 * layer_h with the nut centre on a layer boundary, so the
 // bridges fall on layers.
@@ -104,7 +103,7 @@ module nut_pocket(style = "hex", s = undef, t = undef, open_len = 10, c = 0.5, d
     // the pocket in the "lying" frame: bolt along Z, slot toward +Y
     module pocket() {
         translate([0, 0, -tt / 2]) linear_extrude(height = tt) outline();
-        if (style == "hex" && c > 0)
+        if (c > 0)
             translate([0, open_len, 0]) rotate([90, 0, 0])
                 nut_lead_in(c) { square([ss + 2 * c, tt + 2 * c], center = true); square([ss, tt], center = true); }
     }
