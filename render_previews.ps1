@@ -22,6 +22,17 @@ Invoke-Scad (@("-o", (Join-Path $out "holes_demo_top.png"), "--render", "--imgsi
     "--camera=0,0,0,55,0,20,0") + $common + @($holes))
 Invoke-Scad (@("-o", (Join-Path $out "holes_demo_bottom.png"), "--render", "--imgsize=1200,800",
     "--camera=0,0,0,125,0,20,0") + $common + @($holes))
+# holes: one picture per hole type and variant (README table rows), the block
+# cut in half (+X half removed) and seen from the front right above
+$variants = "counterbore", "countersink", "bridged_hole_tangent", "bridged_hole_diamond",
+    "teardrop", "teardrop_flat", "nut_pocket_hex_lying", "nut_pocket_square_lying",
+    "nut_pocket_hex_standing", "nut_pocket_square_standing",
+    "hex_nut_trap_bottom", "hex_nut_trap_top", "hex_nut_trap_side"
+New-Item -ItemType Directory -Force (Join-Path $out "holes") | Out-Null
+foreach ($v in $variants) {
+    Invoke-Scad (@("-o", (Join-Path $out "holes\$v.png"), "--render", "--imgsize=480,360",
+        "--camera=0,0,0,70,0,55,0", "-D", "only=`"$v`"", "-D", "cut=true") + $common + @($holes))
+}
 
 # 2D cross-sections, seen from above
 foreach ($s in "bridged_hole_sections", "nut_pocket_sections") {
