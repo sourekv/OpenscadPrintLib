@@ -11,9 +11,16 @@ function Invoke-Scad([string[]]$a) {
 }
 
 # demo models, rendered (F6), seen from the front left above
+# chamfers and fillets: what they cut away is exported first and subtracted
+# as a mesh, so the chamfer and fillet faces are drawn yellow
+$rem = Join-Path ([IO.Path]::GetTempPath()) "openscadprintlib_remnant.stl"
+$remD = "remnant_stl=`"$($rem -replace '\\', '/')`""
 foreach ($d in "chamfers", "fillets") {
+    $demo = Join-Path $PSScriptRoot "$d\demo.scad"
+    Invoke-Scad @("-o", $rem, "-D", "part=`"remnant`"", $demo)
     Invoke-Scad (@("-o", (Join-Path $out "${d}_demo.png"), "--render", "--imgsize=1200,700",
-        "--camera=0,0,0,55,0,25,0") + $common + @((Join-Path $PSScriptRoot "$d\demo.scad")))
+        "--camera=0,0,0,55,0,25,0", "-D", $remD) + $common + @($demo))
+    Remove-Item $rem
 }
 # holes: one block per hole type; from the front above (side openings face
 # the front) and from below (bed side)
@@ -44,13 +51,10 @@ foreach ($d in $pieces.Keys) {
     New-Item -ItemType Directory -Force (Join-Path $out $d) | Out-Null
     $demo = Join-Path $PSScriptRoot "$d\demo.scad"
     foreach ($v in $pieces[$d]) {
-        # export what the chamfers or fillets cut away, then subtract it as a
-        # mesh, so the chamfer and fillet faces are drawn yellow
-        $rem = Join-Path ([IO.Path]::GetTempPath()) "openscadprintlib_remnant.stl"
         Invoke-Scad @("-o", $rem, "-D", "only=`"$v`"", "-D", "part=`"remnant`"", $demo)
         Invoke-Scad (@("-o", (Join-Path $out "$d\$v.png"), "--render", "--imgsize=480,360",
             "--camera=0,0,0,55,0,25,0", "-D", "only=`"$v`"",
-            "-D", "remnant_stl=`"$($rem -replace '\\', '/')`"") + $common + @($demo))
+            "-D", $remD) + $common + @($demo))
         Remove-Item $rem
     }
 }

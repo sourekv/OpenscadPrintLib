@@ -7,29 +7,38 @@ size = [30, 20, 12];   // box size
 px = 45;               // spacing in X (gap = px - size.x)
 py = 35;               // spacing in Y (gap = py - size.y)
 
-// For the README previews (render_previews.ps1): only = name of one piece.
-// The script first exports part = "remnant" (the plain body minus the piece,
-// i.e. what the chamfers cut away) to an STL, then renders the plain body
-// minus that imported STL (remnant_stl): OpenSCAD colours faces of an
-// imported mesh that was subtracted yellow, so the chamfer faces stand out.
+// For the README previews (render_previews.ps1): only = name of one piece,
+// or "all" for the whole grid. The script first exports part = "remnant"
+// (the plain bodies minus the pieces, i.e. what the chamfers cut away) to an
+// STL, then renders the plain bodies minus that imported STL (remnant_stl):
+// OpenSCAD colours faces of an imported mesh that was subtracted yellow, so
+// the chamfer faces stand out.
 only = "all";
 part = "piece";
 remnant_stl = "";
+$pos = [0, 0, 0];   // where the current piece sits (to place the remnant STL)
+
 // piece(name) { the piece; the same body without chamfers; }
-module piece(name)
-    if (only == "all") children(0);
-    else if (only == name) {
-        if (part == "remnant") difference() { children(1); children(0); }
-        else if (remnant_stl != "") difference() { children(1); import(remnant_stl); }
+// highlight = false: no yellow faces, the piece is drawn as it is.
+module piece(name, highlight = true)
+    if (only == "all" || only == name) {
+        if (part == "remnant") {
+            if (highlight || only == name) difference() { children(1); children(0); }
+        } else if (highlight && remnant_stl != "")
+            difference() { children(1); translate(-$pos) import(remnant_stl); }
+        else if (only == name)   // dummy difference: same colour as the others
+            difference() { children(0); translate([1000, 0, 0]) cube(0.01); }
         else children(0);
     }
 
 // piece centred on its grid cell in XY, bottom on the bed
-// (a single piece stays where it is built, so the remnant STL lines up)
+// (a single piece stays where it is built)
 module cell(col, row)
-    if (only == "all") translate([col * px, -row * py, 0]) children(); else children();
+    let(t = only == "all" ? [col * px, -row * py, 0] : [0, 0, 0])
+        translate(t) let($pos = $pos + t) children();
 module box_at(col, row)
-    if (only == "all") cell(col, row) translate([-size.x / 2, -size.y / 2, 0]) children(); else children();
+    cell(col, row) let(t = only == "all" ? [-size.x / 2, -size.y / 2, 0] : [0, 0, 0])
+        translate(t) let($pos = $pos + t) children();
 module octagon() circle(d = 20, $fn = 8);
 
 // row 0: chamfered_cube, the three chamfer types on the top edges
