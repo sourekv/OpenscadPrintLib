@@ -1,43 +1,33 @@
 // chamfers/demo.scad - open this file in OpenSCAD (F5 preview, F6 render).
-// Every chamfer module side by side, in print orientation (bottom on the bed).
+// One test piece per chamfer type, spaced apart, in print orientation
+// (bottom on the bed).
 use <all.scad>
 
-// box, 45-degree chamfers on all edges
-chamfered_cube([30, 20, 12], 2);
+size = [30, 20, 12];   // box size
+px = 45;               // spacing in X (gap = px - size.x)
+py = 35;               // spacing in Y (gap = py - size.y)
 
-// box with a sharp bottom edge (sits flat on the bed)
-translate([40, 0, 0]) chamfered_cube([30, 20, 12], 2, 0);
+// piece centred on its grid cell in XY, bottom on the bed
+module cell(col, row) translate([col * px, -row * py, 0]) children();
+module box_at(col, row) cell(col, row) translate([-size.x / 2, -size.y / 2, 0]) children();
 
-// convex 2D outline extruded with chamfers
-translate([95, 10, 0]) chamfered_extrude(12, 1.5) circle(d = 20, $fn = 8);
+// row 0: chamfered_cube, the three chamfer types on the top edges
+box_at(0, 0) chamfered_cube(size, 3);                                // 45 degrees, equal distance 3
+box_at(1, 0) chamfered_cube(size, [5, 1.5], [1, 2]);                 // two distances 5 in / 1.5 down;
+                                                                    // bottom 1 in / 2 up (steeper than 45)
+box_at(2, 0) chamfered_cube(size, 4, 0, angle = 30);                 // 4 in at 30 degrees, sharp bottom
 
-// plain block with one top edge chamfered afterwards
-translate([0, 30, 0]) difference() {
-    cube([30, 20, 12]);
-    translate([0, 20, 12]) chamfer_edge(30, 4);
+// row 1: chamfered_cube with sharp bottom, chamfered_extrude, chamfered_rect
+box_at(0, 1) chamfered_cube(size, 2, 0);                             // sharp bottom edge flat on the bed
+cell(1, 1) chamfered_extrude(size.z, 1.5) circle(d = 20, $fn = 8);   // convex 2D outline
+cell(2, 1) linear_extrude(height = 2) chamfered_rect([size.x, size.y], 5, center = true);  // 2D cut corners
+
+// row 2: chamfer_edge, the three types on the top front edge of plain boxes
+// (the negative is mirrored: its material side is -Y by default)
+module edge_box() difference() {
+    cube(size);
+    translate([0, 0, size.z]) mirror([0, 1, 0]) children();
 }
-
-// the three edge chamfer types on the top back edges of plain blocks:
-// equal distance 4, two distances 6 / 2, distance 4 at 30 degrees
-translate([80, 30, 0]) difference() {
-    cube([20, 20, 12]);
-    translate([0, 20, 12]) chamfer_edge(20, 4);
-}
-translate([105, 30, 0]) difference() {
-    cube([20, 20, 12]);
-    translate([0, 20, 12]) chamfer_edge(20, d1 = 6, d2 = 2);
-}
-translate([130, 30, 0]) difference() {
-    cube([20, 20, 12]);
-    translate([0, 20, 12]) chamfer_edge(20, d = 4, angle = 30);
-}
-
-// the three chamfer types on whole boxes (top edges):
-// equal 3, two distances 5 in / 1.5 down, 4 in at 30 degrees;
-// bottom 1 in / 2 up (steeper than 45 degrees, prints without supports)
-translate([0, 60, 0]) chamfered_cube([30, 20, 12], 3);
-translate([40, 60, 0]) chamfered_cube([30, 20, 12], [5, 1.5], [1, 2]);
-translate([80, 60, 0]) chamfered_cube([30, 20, 12], 4, 0, angle = 30);
-
-// 2D outline with cut corners
-translate([40, 30, 0]) linear_extrude(height = 2) chamfered_rect([30, 20], 5);
+box_at(0, 2) edge_box() chamfer_edge(size.x, 4);                     // 45 degrees, equal distance 4
+box_at(1, 2) edge_box() chamfer_edge(size.x, d1 = 6, d2 = 2);        // two distances 6 / 2
+box_at(2, 2) edge_box() chamfer_edge(size.x, d = 4, angle = 30);     // distance 4 at 30 degrees

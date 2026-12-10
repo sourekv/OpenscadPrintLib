@@ -1,23 +1,26 @@
 // fillets/demo.scad - open this file in OpenSCAD (F5 preview, F6 render).
-// Every fillet module side by side, in print orientation (bottom on the bed).
+// One test piece per fillet type, spaced apart, in print orientation
+// (bottom on the bed).
 use <all.scad>
 $fn = 48;
 
-// box, rounded edges, 45-degree chamfer at the bottom (prints without supports)
-rounded_cube([30, 20, 12], 3);
+size = [30, 20, 12];   // box size
+px = 45;               // spacing in X (gap = px - size.x)
+py = 35;               // spacing in Y (gap = py - size.y)
 
-// the same with rounded bottom edges and with a sharp bottom
-translate([40, 0, 0]) rounded_cube([30, 20, 12], 3, "round");
-translate([80, 0, 0]) rounded_cube([30, 20, 12], 3, "sharp");
+// piece centred on its grid cell in XY, bottom on the bed
+module cell(col, row) translate([col * px, -row * py, 0]) children();
+module box_at(col, row) cell(col, row) translate([-size.x / 2, -size.y / 2, 0]) children();
 
-// convex 2D outline extruded with rounded top edges
-translate([125, 10, 0]) rounded_extrude(12, 3) circle(d = 20);
+// row 0: rounded_cube with the three bottom edge types
+box_at(0, 0) rounded_cube(size, 3);                // bottom 45-degree chamfer (default, no supports)
+box_at(1, 0) rounded_cube(size, 3, "round");       // rounded bottom edges
+box_at(2, 0) rounded_cube(size, 3, "sharp");       // sharp bottom edges
 
-// plain block with one top edge rounded afterwards
-translate([0, 30, 0]) difference() {
-    cube([30, 20, 12]);
-    translate([0, 20, 12]) fillet_edge(30, 5);
+// row 1: rounded_extrude, fillet_edge, rounded_rect
+cell(0, 1) rounded_extrude(size.z, 3) circle(d = 20);            // convex 2D outline, rounded top
+box_at(1, 1) difference() {                                       // plain box, top front edge rounded
+    cube(size);
+    translate([0, 0, size.z]) mirror([0, 1, 0]) fillet_edge(size.x, 5);
 }
-
-// 2D outline with rounded corners
-translate([40, 30, 0]) linear_extrude(height = 2) rounded_rect([30, 20], 5);
+cell(2, 1) linear_extrude(height = 2) rounded_rect([size.x, size.y], 5, center = true);  // 2D rounded corners
