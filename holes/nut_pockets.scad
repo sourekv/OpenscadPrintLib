@@ -16,6 +16,23 @@ use <bridged_hole.scad>
 
 np_e = 0.01;
 
+// Nut sizes with print clearance: nut_dims(style, size) = [s, t, d]
+//   s = across flats (hex) / side (square) + 0.2 (hex) or 0.3 (square)
+//   t = nut height + 0.2 (hex) or 0.4 (square)
+//   d = bolt clearance hole (ISO 273 medium)
+//   hex    M3 ISO 4032 / DIN 934 (5.5 x 2.4): [5.7, 2.6, 3.4]
+//   hex    M4 ISO 4032 / DIN 934 (7 x 3.2):   [7.2, 3.4, 4.5]
+//   square M3 DIN 562 (5.5 x 1.8):            [5.8, 2.2, 3.4]
+//   square M4 DIN 562 (7 x 2.2):              [7.3, 2.6, 4.5]
+// Explicit s / t / d (af / h / d in hex_nut_trap) override the table.
+function nut_dims(style, size) =
+    let(t = [["hex", "M3", [5.7, 2.6, 3.4]], ["hex", "M4", [7.2, 3.4, 4.5]],
+             ["square", "M3", [5.8, 2.2, 3.4]], ["square", "M4", [7.3, 2.6, 4.5]]],
+        m = [for (r = t) if (r[0] == style && r[1] == size) r[2]])
+    assert(len(m) == 1, str("nut_dims: no size \"", size, "\" for style \"", style,
+                            "\" (use \"M3\" or \"M4\")"))
+    m[0];
+
 module nut_hex_2d(af) circle(d = af / cos(30), $fn = 6);   // corners toward +-X
 
 // Two one-layer bridge cuts above a flat roof at z = 0 (bolt axis Z):
@@ -46,12 +63,19 @@ module nut_lead_in(c) {
 //   "side" - mouth on a side face at x = 0, bolt axis along +X at z = 0,
 //       pocket to x = h (a flat on top: the roof is a short bridge), bolt
 //       hole to x = l as bridged_hole ("tangent").
-// M3 DIN 934 (5.5 x 2.4): af = 5.7 across flats, h = 2.6 (with clearance).
+// size = "M3" (default) or "M4" picks af, h and d from nut_dims ("M3": af =
+// 5.7 across flats, h = 2.6, d = 3.4); explicit af / h / d override it.
 // "bottom": h should be a multiple of layer_h so the bridges fall on layers.
-module hex_nut_trap(style = "bottom", af = 5.7, h = 2.6, c = 0, d = 3.4, l = 10,
-                    layer_h = 0.2) {
+module hex_nut_trap(style = "bottom", size = "M3", af = undef, h = undef, c = 0, d = undef,
+                    l = 10, layer_h = 0.2) {
     assert(style == "bottom" || style == "top" || style == "side",
            "hex_nut_trap: style must be \"bottom\", \"top\" or \"side\"");
+    dims = nut_dims("hex", size);
+    hex_nut_trap_dims(style, is_undef(af) ? dims[0] : af, is_undef(h) ? dims[1] : h, c,
+                      is_undef(d) ? dims[2] : d, l, layer_h);
+}
+
+module hex_nut_trap_dims(style, af, h, c, d, l, layer_h) {
     if (style == "bottom") {
         linear_extrude(height = h) nut_hex_2d(af);
         if (c > 0) nut_lead_in(c) { nut_hex_2d(af + 2 * c); nut_hex_2d(af); }
@@ -83,21 +107,24 @@ module hex_nut_trap(style = "bottom", af = 5.7, h = 2.6, c = 0, d = 3.4, l = 10,
 //       (+Z): the nut drops in from the top face. Bolt hole as bridged_hole
 //       ("tangent") on both sides of the nut.
 // Two nut shapes (style):
-//   "hex" (default) - hex nut M3 DIN 934 (5.5 x 2.4): s = 5.7 across flats,
-//       t = 2.6; flats face the slot walls, so the nut cannot turn.
-//   "square" - square nut DIN 562 M3 (5.5 x 1.8): s = 5.8, t = 2.2.
+//   "hex" (default) - hex nut ISO 4032 / DIN 934; flats face the slot walls,
+//       so the nut cannot turn.
+//   "square" - square nut DIN 562.
+// size = "M3" (default) or "M4" picks s, t and d from nut_dims (see above).
 // Lead-in c on the slot mouth: off by default (see the top of the file).
-// Other sizes: pass s (across flats / side) and t. "lying": t should be a
+// Other sizes: pass s (across flats / side), t and d. "lying": t should be a
 // multiple of 2 * layer_h with the nut centre on a layer boundary, so the
 // bridges fall on layers.
-module nut_pocket(style = "hex", s = undef, t = undef, open_len = 10, c = 0, d = 3.4,
-                  l = 10, layer_h = 0.2, orient = "lying") {
+module nut_pocket(style = "hex", size = "M3", s = undef, t = undef, open_len = 10, c = 0,
+                  d = undef, l = 10, layer_h = 0.2, orient = "lying") {
     assert(style == "hex" || style == "square",
            "nut_pocket: style must be \"hex\" or \"square\"");
     assert(orient == "lying" || orient == "standing",
            "nut_pocket: orient must be \"lying\" or \"standing\"");
-    ss = is_undef(s) ? (style == "hex" ? 5.7 : 5.8) : s;
-    tt = is_undef(t) ? (style == "hex" ? 2.6 : 2.2) : t;
+    dims = nut_dims(style, size);
+    ss = is_undef(s) ? dims[0] : s;
+    tt = is_undef(t) ? dims[1] : t;
+    dd = is_undef(d) ? dims[2] : d;
     cc = c;
     module outline() {
         if (style == "hex") rotate(30) nut_hex_2d(ss);            // corners toward +-Y
@@ -113,14 +140,14 @@ module nut_pocket(style = "hex", s = undef, t = undef, open_len = 10, c = 0, d =
     }
     if (orient == "lying") {
         pocket();
-        translate([0, 0, tt / 2]) nut_hanging_layers(d, layer_h) outline();
-        translate([0, 0, tt / 2 + 2 * layer_h - np_e]) cylinder(d = d, h = l / 2 - tt / 2 - 2 * layer_h + np_e, $fn = 48);
-        translate([0, 0, -l / 2]) cylinder(d = d, h = l / 2 - tt / 2 + np_e, $fn = 48);
+        translate([0, 0, tt / 2]) nut_hanging_layers(dd, layer_h) outline();
+        translate([0, 0, tt / 2 + 2 * layer_h - np_e]) cylinder(d = dd, h = l / 2 - tt / 2 - 2 * layer_h + np_e, $fn = 48);
+        translate([0, 0, -l / 2]) cylinder(d = dd, h = l / 2 - tt / 2 + np_e, $fn = 48);
     } else {
         // (x, y, z) -> (z, x, y): bolt Z -> X, slot +Y -> +Z, nut width X -> Y
         multmatrix([[0, 0, 1, 0], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1]]) pocket();
-        translate([tt / 2 - np_e, 0, 0]) bridged_hole(d, l / 2 - tt / 2 + np_e, layer_h, center = false);
+        translate([tt / 2 - np_e, 0, 0]) bridged_hole(dd, l / 2 - tt / 2 + np_e, layer_h, center = false);
         mirror([1, 0, 0])
-            translate([tt / 2 - np_e, 0, 0]) bridged_hole(d, l / 2 - tt / 2 + np_e, layer_h, center = false);
+            translate([tt / 2 - np_e, 0, 0]) bridged_hole(dd, l / 2 - tt / 2 + np_e, layer_h, center = false);
     }
 }
