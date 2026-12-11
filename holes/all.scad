@@ -6,6 +6,8 @@
 //     use <OpenscadPrintLib/holes/bridged_hole.scad>  bridged_hole, bridged_hole_2d
 //     use <OpenscadPrintLib/holes/teardrop.scad>      teardrop_hole, teardrop_2d
 //     use <OpenscadPrintLib/holes/nut_pockets.scad>   nut_pocket, hex_nut_trap
+//     use <OpenscadPrintLib/holes/metric.scad>        bolt_d, nut_dims, ... (size tables)
+// Every module takes size = "M3" / "M4" for the metric dimensions.
 // or all of them through this file:
 //     use <OpenscadPrintLib/holes/all.scad>
 //
@@ -16,3 +18,4 @@ include <countersink.scad>
 include <bridged_hole.scad>
 include <teardrop.scad>
 include <nut_pockets.scad>
+include <metric.scad>

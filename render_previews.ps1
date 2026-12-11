@@ -35,7 +35,8 @@ $variants = "counterbore", "countersink", "bridged_hole_tangent", "bridged_hole_
     "teardrop", "teardrop_flat", "nut_pocket_hex_lying", "nut_pocket_square_lying",
     "nut_pocket_hex_standing", "nut_pocket_square_standing",
     "hex_nut_trap_bottom", "hex_nut_trap_top", "hex_nut_trap_side",
-    "hex_nut_trap_top_lead_in"
+    "hex_nut_trap_top_lead_in", "counterbore_m4", "countersink_m4", "bridged_hole_m4",
+    "nut_pocket_square_standing_m4", "hex_nut_trap_bottom_m4"
 New-Item -ItemType Directory -Force (Join-Path $out "holes") | Out-Null
 foreach ($v in $variants) {
     Invoke-Scad (@("-o", (Join-Path $out "holes\$v.png"), "--render", "--imgsize=480,360",

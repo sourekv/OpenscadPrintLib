@@ -17,8 +17,13 @@
 //       value.
 //
 // Axis along X, bridge toward +Z. layer_h = slicer layer height.
-module bridged_hole_2d(d, layer_h = 0.2, k = 0.8, style = "tangent") {
-    r = d / 2;
+// size = "M3" / "M4" instead of d: bolt clearance hole (3.4 / 4.5, metric.scad):
+//     bridged_hole(size = "M3", l = 10);
+
+include <metric.scad>
+
+module bridged_hole_2d(d = undef, layer_h = 0.2, k = 0.8, style = "tangent", size = undef) {
+    r = metric_pick(d, size, function(s) bolt_d(s), "bridged_hole: d") / 2;
     h = r + layer_h;                              // height of the bridge
     assert(style == "tangent" || style == "diamond",
            "bridged_hole: style must be \"tangent\" or \"diamond\"");
@@ -40,7 +45,9 @@ module bridged_hole_2d(d, layer_h = 0.2, k = 0.8, style = "tangent") {
     }
 }
 
-module bridged_hole(d, l, layer_h = 0.2, k = 0.8, center = true, style = "tangent") {
+module bridged_hole(d = undef, l = undef, layer_h = 0.2, k = 0.8, center = true, style = "tangent",
+                    size = undef) {
+    assert(!is_undef(l), "bridged_hole: l missing");
     translate([center ? -l / 2 : 0, 0, 0])
-        rotate([90, 0, 90]) linear_extrude(height = l) bridged_hole_2d(d, layer_h, k, style);
+        rotate([90, 0, 90]) linear_extrude(height = l) bridged_hole_2d(d, layer_h, k, style, size);
 }

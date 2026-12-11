@@ -5,8 +5,13 @@
 // A circle with a 45-degree point on top, so the roof is self-supporting.
 // Axis along X, point toward +Z, centred on the axis.
 // flat = true cuts the point at the circle's top (bolt still guided, less gap).
-module teardrop_2d(d, flat = false) {
-    r = d / 2;
+// size = "M3" / "M4" instead of d: bolt clearance hole (3.4 / 4.5, metric.scad):
+//     teardrop_hole(size = "M3", l = 10);
+
+include <metric.scad>
+
+module teardrop_2d(d = undef, flat = false, size = undef) {
+    r = metric_pick(d, size, function(s) bolt_d(s), "teardrop: d") / 2;
     hull() {
         circle(r = r, $fn = 48);
         if (flat)
@@ -16,7 +21,8 @@ module teardrop_2d(d, flat = false) {
     }
 }
 
-module teardrop_hole(d, l, flat = false, center = true) {
+module teardrop_hole(d = undef, l = undef, flat = false, center = true, size = undef) {
+    assert(!is_undef(l), "teardrop_hole: l missing");
     translate([center ? -l / 2 : 0, 0, 0])
-        rotate([90, 0, 90]) linear_extrude(height = l) teardrop_2d(d, flat);
+        rotate([90, 0, 90]) linear_extrude(height = l) teardrop_2d(d, flat, size);
 }

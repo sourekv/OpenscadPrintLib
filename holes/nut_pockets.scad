@@ -16,22 +16,8 @@ use <bridged_hole.scad>
 
 np_e = 0.01;
 
-// Nut sizes with print clearance: nut_dims(style, size) = [s, t, d]
-//   s = across flats (hex) / side (square) + 0.2 (hex) or 0.3 (square)
-//   t = nut height + 0.2 (hex) or 0.4 (square)
-//   d = bolt clearance hole (ISO 273 medium)
-//   hex    M3 ISO 4032 / DIN 934 (5.5 x 2.4): [5.7, 2.6, 3.4]
-//   hex    M4 ISO 4032 / DIN 934 (7 x 3.2):   [7.2, 3.4, 4.5]
-//   square M3 DIN 562 (5.5 x 1.8):            [5.8, 2.2, 3.4]
-//   square M4 DIN 562 (7 x 2.2):              [7.3, 2.6, 4.5]
-// Explicit s / t / d (af / h / d in hex_nut_trap) override the table.
-function nut_dims(style, size) =
-    let(t = [["hex", "M3", [5.7, 2.6, 3.4]], ["hex", "M4", [7.2, 3.4, 4.5]],
-             ["square", "M3", [5.8, 2.2, 3.4]], ["square", "M4", [7.3, 2.6, 4.5]]],
-        m = [for (r = t) if (r[0] == style && r[1] == size) r[2]])
-    assert(len(m) == 1, str("nut_dims: no size \"", size, "\" for style \"", style,
-                            "\" (use \"M3\" or \"M4\")"))
-    m[0];
+// Nut sizes: nut_dims(style, size) = [s, t, d] in metric.scad.
+include <metric.scad>
 
 module nut_hex_2d(af) circle(d = af / cos(30), $fn = 6);   // corners toward +-X
 

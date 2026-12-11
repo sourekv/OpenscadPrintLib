@@ -27,9 +27,9 @@ module block(col, row, name) {
 
 // row 0: bed-side holes
 block(0, 0, "counterbore") translate([0, 0, -e])
-    bridged_counterbore(3.4, 6.2, 3.4, h + 2 * e, layer_h);                  // M3 socket head
+    bridged_counterbore(size = "M3", h_total = h + 2 * e, layer_h = layer_h);   // M3 socket head
 block(1, 0, "countersink") translate([0, 0, -e])
-    countersink_bed(6.6, 3.4, h + 2 * e);                                   // M3 countersunk
+    countersink_bed(size = "M3", h_total = h + 2 * e);                       // M3 countersunk
 
 // row 1: horizontal holes across the block (axis along Y)
 block(0, 1, "bridged_hole_tangent") translate([0, 0, h / 2]) rotate([0, 0, 90])
@@ -62,3 +62,15 @@ block(2, 3, "hex_nut_trap_side") translate([0, -b / 2 - e, h / 2]) rotate([0, 0,
 // optional lead-in (off by default): only on a face perpendicular to the opening
 block(3, 3, "hex_nut_trap_top_lead_in") translate([0, 0, h + e])
     hex_nut_trap("top", c = 0.5, l = h + 2 * e, layer_h = layer_h);
+
+// row 4: the same with size = "M4" (default size is "M3")
+block(0, 4, "counterbore_m4") translate([0, 0, -e])
+    bridged_counterbore(size = "M4", h_total = h + 2 * e, layer_h = layer_h);
+block(1, 4, "countersink_m4") translate([0, 0, -e])
+    countersink_bed(size = "M4", h_total = h + 2 * e);
+block(2, 4, "bridged_hole_m4") translate([0, 0, h / 2]) rotate([0, 0, 90])
+    bridged_hole(size = "M4", l = b + 2 * e, layer_h = layer_h);
+block(3, 4, "nut_pocket_square_standing_m4") translate([0, 0, h / 2])
+    nut_pocket("square", "M4", open_len = h / 2 + e, l = b + 2 * e, layer_h = layer_h, orient = "standing");
+block(4, 4, "hex_nut_trap_bottom_m4") translate([0, 0, -e])
+    hex_nut_trap("bottom", "M4", l = h + 2 * e, layer_h = layer_h);
