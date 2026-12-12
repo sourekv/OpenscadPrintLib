@@ -8,6 +8,11 @@
 //   "tangent"           - fillet r whose lowest part is the 45-degree
 //                         tangent: looks rounded, prints without supports
 //                         (the flat part is 0.29 r high and reaches 0.59 r in)
+//                         What it solves: a rounded edge on the bed starts
+//                         almost flat, so the slicer adds thin supports along
+//                         it; a plain chamfer avoids them but no longer looks
+//                         rounded. First used on a headset and phone stand
+//                         printed lying on its side (12. 12. 2026).
 //   "round"             - fillet r like the top (overhang near the bed)
 //   "sharp"             - no edge break, sits flat on the bed
 // Built as a hull, so concave shapes get filled: split them into convex parts.
