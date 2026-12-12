@@ -47,7 +47,7 @@ foreach ($v in $variants) {
 $pieces = @{
     chamfers = "cube_45", "cube_two_distances", "cube_angle", "cube_sharp_bottom",
         "extrude", "rect", "edge_45", "edge_two_distances", "edge_angle"
-    fillets  = "cube_chamfer", "cube_round", "cube_sharp", "extrude", "edge", "rect"
+    fillets  = "cube_chamfer", "cube_tangent", "cube_round", "cube_sharp", "extrude", "edge", "rect"
 }
 foreach ($d in $pieces.Keys) {
     New-Item -ItemType Directory -Force (Join-Path $out $d) | Out-Null

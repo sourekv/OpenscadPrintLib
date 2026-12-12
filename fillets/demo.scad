@@ -40,7 +40,7 @@ module cell(col, row)
 module box_at(col, row)
     cell(col, row) let(t = only == "all" ? [-size.x / 2, -size.y / 2, 0] : [0, 0, 0])
         translate(t) let($pos = $pos + t) children();
-// row 0: rounded_cube with the three bottom edge types
+// row 0: rounded_cube with the four bottom edge types
 box_at(0, 0) piece("cube_chamfer") {
     rounded_cube(size, 3);                           // bottom 45-degree chamfer (default, no supports)
     cube(size); }
@@ -49,6 +49,9 @@ box_at(1, 0) piece("cube_round") {
     cube(size); }
 box_at(2, 0) piece("cube_sharp") {
     rounded_cube(size, 3, "sharp");                  // sharp bottom edges
+    cube(size); }
+box_at(3, 0) piece("cube_tangent") {
+    rounded_cube(size, 3, "tangent");                // rounded bottom, 45-degree start (no supports)
     cube(size); }
 
 // row 1: rounded_extrude, fillet_edge, rounded_rect

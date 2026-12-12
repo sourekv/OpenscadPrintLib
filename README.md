@@ -109,9 +109,9 @@ hole next to it:
 
 | File in `fillets/` | Module | Use | Preview |
 |---|---|---|---|
-| `extrude.scad` | `rounded_extrude(h, r, bottom)` | extrudes a convex 2D shape with rounded top edges; bottom edges `"chamfer"` (default, 45°, no supports), `"round"` or `"sharp"` | <img src="previews/fillets/extrude.png" width="160" alt="extrude"> |
+| `extrude.scad` | `rounded_extrude(h, r, bottom)` | extrudes a convex 2D shape with rounded top edges; bottom edges `"chamfer"` (default, 45°, no supports), `"tangent"` (rounded, its lowest part a 45° slope, no supports), `"round"` or `"sharp"` | <img src="previews/fillets/extrude.png" width="160" alt="extrude"> |
 | `rect.scad` | `rounded_rect(size, r, center)` | 2D rectangle with rounded corners | <img src="previews/fillets/rect.png" width="160" alt="rect"> |
-| `cube.scad` | `rounded_cube(size, r, bottom, center)` | box with rounded edges, bottom as above | <img src="previews/fillets/cube_chamfer.png" width="160" alt="cube_chamfer"><br><sub>bottom "chamfer"</sub><br><img src="previews/fillets/cube_round.png" width="160" alt="cube_round"><br><sub>bottom "round"</sub><br><img src="previews/fillets/cube_sharp.png" width="160" alt="cube_sharp"><br><sub>bottom "sharp"</sub> |
+| `cube.scad` | `rounded_cube(size, r, bottom, center)` | box with rounded edges, bottom as above | <img src="previews/fillets/cube_chamfer.png" width="160" alt="cube_chamfer"><br><sub>bottom "chamfer"</sub><br><img src="previews/fillets/cube_tangent.png" width="160" alt="cube_tangent"><br><sub>bottom "tangent"</sub><br><img src="previews/fillets/cube_round.png" width="160" alt="cube_round"><br><sub>bottom "round"</sub><br><img src="previews/fillets/cube_sharp.png" width="160" alt="cube_sharp"><br><sub>bottom "sharp"</sub> |
 | `edge.scad` | `fillet_edge(l, r, center)` | negative: rounds one edge of an existing part (not a bottom edge: use `chamfer_edge` there) | <img src="previews/fillets/edge.png" width="160" alt="edge"> |
 
 ![fillets/demo.scad](previews/fillets_demo.png)
@@ -240,9 +240,9 @@ od horního okraje obrázku; `orient = "standing"` při pohledu ve směru šroub
 
 | Soubor v `fillets/` | Modul | Použití | Náhled |
 |---|---|---|---|
-| `extrude.scad` | `rounded_extrude(h, r, bottom)` | vytáhne konvexní 2D tvar se zaoblenými horními hranami; spodní hrany `"chamfer"` (výchozí, 45°, bez podpěr), `"round"` nebo `"sharp"` | <img src="previews/fillets/extrude.png" width="160" alt="extrude"> |
+| `extrude.scad` | `rounded_extrude(h, r, bottom)` | vytáhne konvexní 2D tvar se zaoblenými horními hranami; spodní hrany `"chamfer"` (výchozí, 45°, bez podpěr), `"tangent"` (zaoblené, spodní část je 45° sklon, bez podpěr), `"round"` nebo `"sharp"` | <img src="previews/fillets/extrude.png" width="160" alt="extrude"> |
 | `rect.scad` | `rounded_rect(size, r, center)` | 2D obdélník se zaoblenými rohy | <img src="previews/fillets/rect.png" width="160" alt="rect"> |
-| `cube.scad` | `rounded_cube(size, r, bottom, center)` | kvádr se zaoblenými hranami, spodek jako výše | <img src="previews/fillets/cube_chamfer.png" width="160" alt="cube_chamfer"><br><sub>spodek "chamfer"</sub><br><img src="previews/fillets/cube_round.png" width="160" alt="cube_round"><br><sub>spodek "round"</sub><br><img src="previews/fillets/cube_sharp.png" width="160" alt="cube_sharp"><br><sub>spodek "sharp"</sub> |
+| `cube.scad` | `rounded_cube(size, r, bottom, center)` | kvádr se zaoblenými hranami, spodek jako výše | <img src="previews/fillets/cube_chamfer.png" width="160" alt="cube_chamfer"><br><sub>spodek "chamfer"</sub><br><img src="previews/fillets/cube_tangent.png" width="160" alt="cube_tangent"><br><sub>spodek "tangent"</sub><br><img src="previews/fillets/cube_round.png" width="160" alt="cube_round"><br><sub>spodek "round"</sub><br><img src="previews/fillets/cube_sharp.png" width="160" alt="cube_sharp"><br><sub>spodek "sharp"</sub> |
 | `edge.scad` | `fillet_edge(l, r, center)` | negativ: zaoblí jednu hranu hotového dílu (ne spodní hranu, tam `chamfer_edge`) | <img src="previews/fillets/edge.png" width="160" alt="edge"> |
 
 ![fillets/demo.scad](previews/fillets_demo.png)

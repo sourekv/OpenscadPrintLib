@@ -5,6 +5,9 @@
 // Extrude the CONVEX 2D children to height h; the edges of the top face get a
 // fillet of radius r. The edges of the bottom face depend on bottom:
 //   "chamfer" (default) - 45-degree chamfer r: prints without supports
+//   "tangent"           - fillet r whose lowest part is the 45-degree
+//                         tangent: looks rounded, prints without supports
+//                         (the flat part is 0.29 r high and reaches 0.59 r in)
 //   "round"             - fillet r like the top (overhang near the bed)
 //   "sharp"             - no edge break, sits flat on the bed
 // Built as a hull, so concave shapes get filled: split them into convex parts.
@@ -18,7 +21,14 @@ module rounded_extrude(h, r, bottom = "chamfer") {
             translate([0, 0, h - r + r * sin(a) - (i == n ? e : 0)])
                 linear_extrude(height = e) offset(delta = -r * (1 - cos(a))) children();
         // bottom
-        if (bottom == "round")
+        if (bottom == "tangent") {
+            m = max(1, ceil(n / 2));       // steps of the arc from 0 to 45 degrees
+            for (i = [0 : m]) let(a = 45 * i / m)
+                translate([0, 0, r - r * sin(a)])
+                    linear_extrude(height = e) offset(delta = -r * (1 - cos(a))) children();
+            // straight 45-degree slope from the arc down to the bed
+            linear_extrude(height = e) offset(delta = -2 * r * (1 - cos(45))) children();
+        } else if (bottom == "round")
             for (i = [0 : n]) let(a = 90 * i / n)
                 translate([0, 0, r - r * sin(a)])
                     linear_extrude(height = e) offset(delta = -r * (1 - cos(a))) children();
