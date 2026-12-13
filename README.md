@@ -44,6 +44,58 @@ use <OpenscadPrintLib/holes/all.scad>
 
 Keep one clone of the library; do not copy it into projects.
 
+### Library updates in projects (current state)
+
+This describes how projects deal with library changes today. It is not a
+finished solution; the open points are listed at the end.
+
+The library is not copied into projects and not pinned (no git submodule):
+every project loads it from the one clone through `OPENSCADPATH`. A change in
+the library therefore applies to all projects at once, the next time they are
+opened or rendered. That is intended, but a project's committed outputs (STL,
+PNG) can then come from an older library version than the one on disk.
+
+What projects with 3D-printed parts do now:
+
+1. **Record the version.** The project's render script writes, before
+   rendering, `output/library_version.txt` with the library commit, plus the
+   note `(uncommitted changes)` when the library folders the project uses
+   have uncommitted changes. The file is committed together with the
+   outputs. Example (PowerShell):
+
+   ```powershell
+   $lib = Join-Path $PSScriptRoot "..\OpenscadPrintLib"
+   $libCommit = git -C $lib rev-parse HEAD
+   $libDirty = if (git -C $lib status --porcelain -- holes chamfers fillets) { " (uncommitted changes)" } else { "" }
+   Set-Content (Join-Path $out "library_version.txt") "OpenscadPrintLib $libCommit$libDirty"
+   ```
+
+2. **Check by hand whether a re-render is needed.** After a library change,
+   list the changes since the recorded commit in the folders or files the
+   project uses; no output means the outputs are still current:
+
+   ```powershell
+   git -C ..\OpenscadPrintLib log <recorded commit>..HEAD -- holes chamfers fillets
+   ```
+
+3. **Compare geometry, not files, after a re-render.** OpenSCAD writes STL
+   facets in a different order on every render, so the file changes even when
+   the shape does not. Volume, facet count and bounds (for PNG a pixel diff)
+   decide; outputs with unchanged geometry are restored
+   (`git checkout -- <file>`) so no empty commits arise.
+
+Open points:
+
+- Step 2 is manual. Nothing reminds you of it, so a project can keep outputs
+  from an older library version without anyone noticing.
+- The check works per folder or file. A change in a file the project loads
+  is reported even when it does not change the project's geometry (for
+  example a comment); step 3 then shows that nothing changed.
+- Changing a default in the library (for example the nut lead-in) changes
+  every project that relies on that default, the next time it is rendered.
+- Projects outside this machine see the library only as the version they
+  cloned; `library_version.txt` tells which commit the outputs need.
+
 ### Holes
 
 All hole modules are negatives: subtract them with `difference()`.
@@ -198,6 +250,57 @@ use <OpenscadPrintLib/holes/all.scad>
 ```
 
 Knihovnu mějte jen v jednom klonu, do projektů ji nekopírujte.
+
+### Aktualizace knihovny v projektech (současný stav)
+
+Popis toho, jak projekty dnes zacházejí se změnami knihovny. Není to hotové
+řešení; otevřené body jsou na konci.
+
+Knihovna se do projektů nekopíruje ani nepřipíná (žádný git submodule):
+každý projekt ji načítá z jednoho klonu přes `OPENSCADPATH`. Změna knihovny
+se tak projeví ve všech projektech najednou, při jejich dalším otevření nebo
+renderu. To je záměr, ale commitnuté výstupy projektu (STL, PNG) pak mohou
+pocházet ze starší verze knihovny, než je ta na disku.
+
+Co dnes dělají projekty s díly pro 3D tisk:
+
+1. **Zapsat verzi.** Renderovací skript projektu před renderem zapíše do
+   `output/library_version.txt` commit knihovny a poznámku
+   `(uncommitted changes)`, když mají používané složky knihovny necommitnuté
+   změny. Soubor se commituje spolu s výstupy. Příklad (PowerShell):
+
+   ```powershell
+   $lib = Join-Path $PSScriptRoot "..\OpenscadPrintLib"
+   $libCommit = git -C $lib rev-parse HEAD
+   $libDirty = if (git -C $lib status --porcelain -- holes chamfers fillets) { " (uncommitted changes)" } else { "" }
+   Set-Content (Join-Path $out "library_version.txt") "OpenscadPrintLib $libCommit$libDirty"
+   ```
+
+2. **Ručně ověřit, jestli je potřeba znovu renderovat.** Po změně knihovny
+   vypsat změny od zapsaného commitu ve složkách nebo souborech, které
+   projekt používá; prázdný výpis znamená, že výstupy jsou pořád aktuální:
+
+   ```powershell
+   git -C ..\OpenscadPrintLib log <zapsaný commit>..HEAD -- holes chamfers fillets
+   ```
+
+3. **Po renderu porovnat geometrii, ne soubory.** OpenSCAD zapisuje plochy
+   STL pokaždé v jiném pořadí, takže se soubor změní, i když tvar ne.
+   Rozhoduje objem, počet ploch a rozměry (u PNG rozdíl pixelů); výstupy se
+   stejnou geometrií se vrátí (`git checkout -- <soubor>`), aby nevznikaly
+   prázdné commity.
+
+Otevřené body:
+
+- Krok 2 je ruční. Nic na něj neupozorní, takže projekt může mít výstupy ze
+  starší verze knihovny, aniž si toho někdo všimne.
+- Kontrola pracuje po složkách nebo souborech. Ohlásí i změnu, která
+  geometrii projektu nemění (třeba komentář); krok 3 pak ukáže, že se nic
+  nezměnilo.
+- Změna výchozí hodnoty v knihovně (třeba náběhu u matic) změní každý
+  projekt, který na ní stojí, při jeho dalším renderu.
+- Mimo tento počítač vidí projekt knihovnu jen ve verzi, kterou si kdo
+  naklonoval; `library_version.txt` říká, ze kterého commitu výstupy jsou.
 
 ### Otvory
 
