@@ -66,3 +66,7 @@ foreach ($s in "bridged_hole_sections", "nut_pocket_sections") {
     Invoke-Scad (@("-o", (Join-Path $out "$s.png"), "--render", "--imgsize=900,700",
         "--camera=0,0,0,0,0,0,0", "--projection=ortho") + $common + @((Join-Path $out "$s.scad")))
 }
+# bottom edge profiles: preview mode keeps the colours, fixed close camera
+Invoke-Scad @("-o", (Join-Path $out "fillet_bottom_sections.png"), "--preview", "--imgsize=1200,360",
+    "--camera=18.5,2.6,0,0,0,0,40", "--projection=ortho", "--colorscheme=Tomorrow",
+    (Join-Path $out "fillet_bottom_sections.scad"))

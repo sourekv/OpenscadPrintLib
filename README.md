@@ -116,6 +116,29 @@ hole next to it:
 
 ![fillets/demo.scad](previews/fillets_demo.png)
 
+#### Rounded bottom edge without supports (`bottom = "tangent"`)
+
+A rounded edge on the bed side would be the most natural look, but its lowest
+part starts almost flat: near the bed the arc overhangs much flatter than
+45 degrees. The slicer then adds thin supports along the whole edge (red in
+the picture), and they are hard to remove and leave a rough edge. A plain
+45-degree chamfer prints cleanly but no longer looks rounded.
+
+`bottom = "tangent"` combines both: the fillet of radius `r` goes down only to
+its 45-degree point, and from there a straight 45-degree slope, tangent to the
+arc, runs to the bed. Every overhang is 45 degrees or steeper, so it prints
+without supports, and the edge still looks rounded. The straight part is
+0.29 r high and meets the bed 0.59 r in from the side face (for r = 2: 0.6 mm
+high, 1.2 mm in).
+
+![bottom edge profiles](previews/fillet_bottom_sections.png)
+
+Use it on rounded parts whose bottom edges lie on the bed:
+`rounded_cube([40, 30, 10], 2, bottom = "tangent")`, or
+`rounded_extrude(h, r, bottom = "tangent")` for a convex 2D outline. The
+default `"chamfer"` stays for parts where a chamfer is fine; `"round"` only
+where supports do not matter, `"sharp"` for a plain edge.
+
 The extrude modules use `hull()`: give them convex shapes, split concave
 ones into convex parts. Edge negatives lie along X with the material on the
 -Y / -Z side; rotate and move them onto the edge.
@@ -246,6 +269,28 @@ od horního okraje obrázku; `orient = "standing"` při pohledu ve směru šroub
 | `edge.scad` | `fillet_edge(l, r, center)` | negativ: zaoblí jednu hranu hotového dílu (ne spodní hranu, tam `chamfer_edge`) | <img src="previews/fillets/edge.png" width="160" alt="edge"> |
 
 ![fillets/demo.scad](previews/fillets_demo.png)
+
+#### Zaoblená spodní hrana bez podpor (`bottom = "tangent"`)
+
+Zaoblená hrana na straně podložky by vypadala nejpřirozeněji, jenže její
+nejnižší část začíná skoro vodorovně: u podložky převisá oblouk mnohem
+plošeji než 45°. Slicer pak podél celé hrany přidá tenké podpory (na obrázku
+červeně), které se špatně odstraňují a nechávají hrubou hranu. Obyčejné
+zkosení 45° se vytiskne čistě, ale už nevypadá zaobleně.
+
+`bottom = "tangent"` spojuje obojí: zaoblení s poloměrem `r` jde dolů jen po
+svůj bod 45° a odtud k podložce vede rovná šikmina 45°, tečná k oblouku.
+Všechny převisy mají 45° nebo strměji, takže se díl tiskne bez podpor a hrana
+přesto vypadá zaobleně. Rovná část je vysoká 0,29 r a podložky se dotkne
+0,59 r od boční stěny (pro r = 2: výška 0,6 mm, 1,2 mm dovnitř).
+
+![profily spodní hrany](previews/fillet_bottom_sections.png)
+
+Použijte ho u zaoblených dílů, jejichž spodní hrany leží na podložce:
+`rounded_cube([40, 30, 10], 2, bottom = "tangent")`, nebo
+`rounded_extrude(h, r, bottom = "tangent")` pro konvexní 2D obrys. Výchozí
+`"chamfer"` zůstává pro díly, kde zkosení nevadí; `"round"` jen tam, kde
+podpory nevadí, `"sharp"` pro ostrou hranu.
 
 Moduly pro vytažení používají `hull()`: dávejte jim konvexní tvary, nekonvexní
 rozdělte na konvexní části. Negativy pro hrany leží podél osy X a materiál je
