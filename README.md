@@ -416,7 +416,11 @@ určit.
 
 ## License
 
-MIT, see `LICENSE`.
+CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-ShareAlike), see
+`LICENSE`. Versions up to commit 9ee134c were released under the MIT License.
+
+CC BY-NC-SA 4.0 (Creative Commons Uveďte původ-Neužívejte komerčně-Zachovejte
+licenci), viz `LICENSE`. Verze do commitu 9ee134c vyšly pod licencí MIT.
 
 ## AI Disclosure
 
