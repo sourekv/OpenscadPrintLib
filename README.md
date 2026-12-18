@@ -424,4 +424,6 @@ licenci), viz `LICENSE`. Verze do commitu 9ee134c vyšly pod licencí MIT.
 
 ## AI Disclosure
 
+Knihovna a dokumentace vznikly s pomocí Claude Code (Anthropic).
+
 Library and documentation were created with the help of Claude Code (Anthropic).
