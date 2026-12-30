@@ -25,10 +25,10 @@ foreach ($d in "chamfers", "fillets") {
 # holes: one block per hole type; from the front above (side openings face
 # the front) and from below (bed side)
 $holes = Join-Path $PSScriptRoot "holes\demo.scad"
-Invoke-Scad (@("-o", (Join-Path $out "holes_demo_top.png"), "--render", "--imgsize=1200,800",
-    "--camera=0,0,0,55,0,20,0") + $common + @($holes))
-Invoke-Scad (@("-o", (Join-Path $out "holes_demo_bottom.png"), "--render", "--imgsize=1200,800",
-    "--camera=0,0,0,125,0,20,0") + $common + @($holes))
+Invoke-Scad (@("-o", (Join-Path $out "holes_demo_top.png"), "--preview", "--imgsize=1200,1350",
+    "--camera=68,-122,0,35,0,0,640", "--colorscheme=Tomorrow", $holes))
+Invoke-Scad (@("-o", (Join-Path $out "holes_demo_bottom.png"), "--preview", "--imgsize=1200,1350",
+    "--camera=68,-122,0,145,0,0,640", "--colorscheme=Tomorrow", "-D", "labels=`"bottom`"", $holes))
 # holes: one picture per hole type and variant (README table rows), the block
 # cut in half (+X half removed) and seen from the front right above
 $variants = "counterbore", "countersink", "bridged_hole_tangent", "bridged_hole_diamond",

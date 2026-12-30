@@ -154,6 +154,9 @@ of it, so the bridge layers fall on slicer layers.
 the side face the front): open it in OpenSCAD, or print the blocks to tune
 the clearances for your printer.
 
+Every block in `holes/demo.scad` has a tag with the hole type, variant and size;
+`labels = "none"` gives plain blocks.
+
 ![holes/demo.scad from the front above](previews/holes_demo_top.png)
 ![holes/demo.scad from below, bed side](previews/holes_demo_bottom.png)
 
@@ -379,6 +382,9 @@ násobkem, aby mosty padly do vrstev.
 `holes/demo.scad` má pro každý typ otvoru samostatnou zkušební kostku
 s odstupem (otvory do boku míří dopředu): otevřete ho v OpenSCADu, nebo kostky
 vytiskněte a podle nich doladíte vůle pro svou tiskárnu.
+
+Každá kostka v `holes/demo.scad` má štítek s druhem otvoru, variantou a velikostí;
+`labels = "none"` dá kostky bez štítků.
 
 ![holes/demo.scad zepředu shora](previews/holes_demo_top.png)
 ![holes/demo.scad zespodu, strana podložky](previews/holes_demo_bottom.png)
