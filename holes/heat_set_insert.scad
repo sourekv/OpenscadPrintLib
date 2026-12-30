@@ -6,10 +6,13 @@
 // insert is melted into. Behind the insert continues a free hole for the screw
 // tip up to the total length l.
 //
-// Sizes (CNC Kitchen inserts, table in metric.scad): size = "M3" with
-// length = "standard" (M3 x 5.7) or "short" (M3 x 3); hole 4.0 mm, wall at
-// least 1.6 mm around it. Default depth = insert length + 1.
+// Sizes (CNC Kitchen inserts, table insert_dims in metric.scad): size = "M2",
+// "M2.5", "M3" (default), "M4", "M5", "M6", "M8" or "M10"; length =
+// "standard" (default), "short" (M3 x 3, M4 x 4, M5 x 5.8) or "voron"
+// (M3 x 5 x 4). Default depth = insert length + 1. Leave at least the wall
+// insert_dims(size, length)[2] around the hole (M3: 1.6 mm).
 //     heat_set_insert(size = "M3", l = 10);
+//     heat_set_insert(size = "M4", length = "short", l = 8);
 //
 // Mouth in the ceiling of a cavity (printed mouth down, above a recess): pass
 // span = [y_min, y_max], the cavity walls seen from the hole axis. Two bridge

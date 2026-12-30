@@ -9,6 +9,9 @@
 // M3    3.4        5.5 x 3   -> [6.2, 3.4]  6.0 -> 6.6
 // M4    4.5        7.0 x 4   -> [8.0, 4.4]  8.0 -> 8.6
 //
+// bolt_d alone also knows M2 2.4, M2.5 2.9, M5 5.5, M6 6.6, M8 9 and M10 11
+// (used by heat_set_insert).
+//
 // Nuts, nut_dims(style, size) = [s, t, d]:
 //   s = across flats (hex) / side (square) + 0.2 (hex) or 0.3 (square)
 //   t = nut height + 0.2 (hex) or 0.4 (square), d = bolt hole
@@ -23,7 +26,13 @@ function metric_row(size) =
     assert(len(m) == 1, str("no metric size \"", size, "\" (use \"M3\" or \"M4\")"))
     m[0];
 
-function bolt_d(size) = metric_row(size)[1];              // clearance hole
+// clearance hole (ISO 273 medium)
+function bolt_d(size) =
+    let(t = [["M2", 2.4], ["M2.5", 2.9], ["M3", 3.4], ["M4", 4.5], ["M5", 5.5],
+             ["M6", 6.6], ["M8", 9.0], ["M10", 11.0]],
+        m = [for (r = t) if (r[0] == size) r[1]])
+    assert(len(m) == 1, str("bolt_d: no size \"", size, "\" (M2, M2.5, M3, M4, M5, M6, M8, M10)"))
+    m[0];
 function socket_counterbore(size) = metric_row(size)[2];  // [d_large, h_large]
 function countersunk_d(size) = metric_row(size)[3];       // d_head at the surface
 
@@ -35,12 +44,24 @@ function nut_dims(style, size) =
                             "\" (use \"M3\" or \"M4\")"))
     m[0];
 
-// heat-set inserts (CNC Kitchen): [insert length, hole diameter]
-function insert_dims(size, length) =
-    let(t = [["M3", "standard", [5.7, 4.0]], ["M3", "short", [3.0, 4.0]]],
+// heat-set inserts, CNC Kitchen "Dimensions & Design Guidelines, metric size
+// inserts": [insert length L, hole diameter D3, min. wall thickness W]
+function insert_dims(size, length = "standard") =
+    let(t = [["M2",   "standard", [ 3.0,  3.2, 1.3]],
+             ["M2.5", "standard", [ 4.0,  4.0, 1.6]],
+             ["M3",   "standard", [ 5.7,  4.0, 1.6]],
+             ["M3",   "short",    [ 3.0,  4.0, 1.6]],
+             ["M3",   "voron",    [ 4.0,  4.4, 1.6]],    // M3 x 5 x 4
+             ["M4",   "standard", [ 8.1,  5.7, 2.1]],
+             ["M4",   "short",    [ 4.0,  5.7, 2.1]],
+             ["M5",   "standard", [ 9.5,  6.5, 2.6]],
+             ["M5",   "short",    [ 5.8,  6.5, 2.6]],
+             ["M6",   "standard", [12.7,  8.1, 3.3]],
+             ["M8",   "standard", [12.7,  9.7, 4.5]],
+             ["M10",  "standard", [12.7, 12.0, 6.0]]],
         m = [for (r = t) if (r[0] == size && r[1] == length) r[2]])
     assert(len(m) == 1, str("insert_dims: no ", length, " insert \"", size,
-                            "\" (use \"M3\", \"standard\" or \"short\")"))
+                            "\" (M2 to M10 \"standard\", M3 to M5 \"short\", M3 \"voron\")"))
     m[0];
 
 // value v if given, else the table value from size; error if neither
