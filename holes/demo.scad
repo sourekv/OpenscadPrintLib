@@ -74,3 +74,11 @@ block(3, 4, "nut_pocket_square_standing_m4") translate([0, 0, h / 2])
     nut_pocket("square", "M4", open_len = h / 2 + e, l = b + 2 * e, layer_h = layer_h, orient = "standing");
 block(4, 4, "hex_nut_trap_bottom_m4") translate([0, 0, -e])
     hex_nut_trap("bottom", "M4", l = h + 2 * e, layer_h = layer_h);
+
+// row 5: heat-set insert M3; "hanging": mouth in the ceiling of a recess
+block(0, 5, "heat_set_insert") translate([0, 0, h + e]) mirror([0, 0, 1])
+    heat_set_insert(l = 10);
+block(1, 5, "heat_set_insert_hanging") {
+    translate([-b / 2 - e, -4, -e]) cube([b + 2 * e, 8, 3 + e]);
+    translate([0, 0, 3]) heat_set_insert(l = h - 3 + e, span = [-4, 4], layer_h = layer_h);
+}

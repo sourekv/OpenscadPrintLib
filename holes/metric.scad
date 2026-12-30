@@ -35,6 +35,14 @@ function nut_dims(style, size) =
                             "\" (use \"M3\" or \"M4\")"))
     m[0];
 
+// heat-set inserts (CNC Kitchen): [insert length, hole diameter]
+function insert_dims(size, length) =
+    let(t = [["M3", "standard", [5.7, 4.0]], ["M3", "short", [3.0, 4.0]]],
+        m = [for (r = t) if (r[0] == size && r[1] == length) r[2]])
+    assert(len(m) == 1, str("insert_dims: no ", length, " insert \"", size,
+                            "\" (use \"M3\", \"standard\" or \"short\")"))
+    m[0];
+
 // value v if given, else the table value from size; error if neither
 function metric_pick(v, size, f, name) =
     !is_undef(v) ? v
