@@ -8,7 +8,7 @@ layer_h = 0.2;   // your slicer layer height
 b = 16;          // block size X and Y
 h = 12;          // block height
 px = 34;         // block spacing X
-py = 46;         // block spacing Y (room to read the labels)
+py = 48;         // block spacing Y (room to read the labels)
 e = 0.01;
 
 // For the README previews (render_previews.ps1): only = name of one block,
@@ -16,20 +16,20 @@ e = 0.01;
 only = "all";
 cut = false;
 
-// Labels: a thin tag in front of each block with the hole type, variant and
-// size engraved. labels = "top" (default), "bottom" (readable from below, for
-// the preview seen from below) or "none" (plain blocks).
+// Labels: a loose tag in front of each block (not joined to it) with the hole
+// type, variant and size engraved. labels = "top" (default), "bottom" (readable
+// from below, for the preview seen from below) or "none" (blocks only).
 labels = "top";
 tag = [30, 14, 1.2];   // width, depth, thickness
+gap = 2;               // block to tag
 body = "#3f9aa3";      // colours, F5 preview only
 hole = "#f0b400";
 
 // lines = text of the tag, one string per line
 module label(lines) {
     difference() {
-        // reaches 0.5 into the block, so block and tag print as one piece
-        color(body) translate([-tag.x / 2, -b / 2 - tag.y, 0]) cube([tag.x, tag.y + 0.5, tag.z]);
-        color("white") translate([0, -b / 2 - tag.y / 2, labels == "top" ? tag.z - 0.6 : -e])
+        color(body) translate([-tag.x / 2, -b / 2 - gap - tag.y, 0]) cube(tag);
+        color("white") translate([0, -b / 2 - gap - tag.y / 2, labels == "top" ? tag.z - 0.6 : -e])
             mirror([0, labels == "bottom" ? 1 : 0, 0]) linear_extrude(height = 0.6 + e)
                 for (i = [0 : len(lines) - 1])
                     translate([0, ((len(lines) - 1) / 2 - i) * 4.3])
@@ -47,10 +47,7 @@ module block(col, row, name, lines) {
                 color(body) translate([-b / 2, -b / 2, 0]) cube([cut ? b / 2 : b, b, h]);
                 color(hole) render(convexity = 6) children();
             }
-            if (only == "all" && labels != "none") difference() {
-                label(lines);
-                children();   // the tag must not close a hole
-            }
+            if (only == "all" && labels != "none") label(lines);
         }
 }
 

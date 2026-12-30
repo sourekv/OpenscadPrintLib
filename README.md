@@ -154,8 +154,8 @@ of it, so the bridge layers fall on slicer layers.
 the side face the front): open it in OpenSCAD, or print the blocks to tune
 the clearances for your printer.
 
-Every block in `holes/demo.scad` has a tag with the hole type, variant and size;
-`labels = "none"` gives plain blocks.
+Every block has a loose tag in front of it with the hole type, variant and size;
+`labels = "none"` gives the blocks only.
 
 ![holes/demo.scad from the front above](previews/holes_demo_top.png)
 ![holes/demo.scad from below, bed side](previews/holes_demo_bottom.png)
@@ -178,6 +178,8 @@ hole next to it:
 | `cube.scad` | `chamfered_cube(size, c, c_bottom, center, angle, angle_bottom)` | box with all edges chamfered; top and bottom chamfers as above, vertical edges 45° | <img src="previews/chamfers/cube_45.png" width="160" alt="cube_45"><br><sub>45°</sub><br><img src="previews/chamfers/cube_two_distances.png" width="160" alt="cube_two_distances"><br><sub>two distances</sub><br><img src="previews/chamfers/cube_angle.png" width="160" alt="cube_angle"><br><sub>distance and angle</sub><br><img src="previews/chamfers/cube_sharp_bottom.png" width="160" alt="cube_sharp_bottom"><br><sub>sharp bottom</sub> |
 | `edge.scad` | `chamfer_edge(l, c)`, `chamfer_edge(l, d1 =, d2 =)`, `chamfer_edge(l, d =, angle =)` | negative: chamfers one edge of an existing part; three types: 45° / equal distance `c`, asymmetric (two distances `d1` on the top face, `d2` on the side face), distance and angle (`d` on the top face, `angle` to it) | <img src="previews/chamfers/edge_45.png" width="160" alt="edge_45"><br><sub>45°</sub><br><img src="previews/chamfers/edge_two_distances.png" width="160" alt="edge_two_distances"><br><sub>two distances</sub><br><img src="previews/chamfers/edge_angle.png" width="160" alt="edge_angle"><br><sub>distance and angle</sub> |
 
+The tags in the demo name the module, type and size (`labels = false`: pieces only).
+
 ![chamfers/demo.scad](previews/chamfers_demo.png)
 
 ### Fillets
@@ -188,6 +190,8 @@ hole next to it:
 | `rect.scad` | `rounded_rect(size, r, center)` | 2D rectangle with rounded corners | <img src="previews/fillets/rect.png" width="160" alt="rect"> |
 | `cube.scad` | `rounded_cube(size, r, bottom, center)` | box with rounded edges, bottom as above | <img src="previews/fillets/cube_chamfer.png" width="160" alt="cube_chamfer"><br><sub>bottom "chamfer"</sub><br><img src="previews/fillets/cube_tangent.png" width="160" alt="cube_tangent"><br><sub>bottom "tangent"</sub><br><img src="previews/fillets/cube_round.png" width="160" alt="cube_round"><br><sub>bottom "round"</sub><br><img src="previews/fillets/cube_sharp.png" width="160" alt="cube_sharp"><br><sub>bottom "sharp"</sub> |
 | `edge.scad` | `fillet_edge(l, r, center)` | negative: rounds one edge of an existing part (not a bottom edge: use `chamfer_edge` there) | <img src="previews/fillets/edge.png" width="160" alt="edge"> |
+
+The tags in the demo name the module, type and size (`labels = false`: pieces only).
 
 ![fillets/demo.scad](previews/fillets_demo.png)
 
@@ -383,8 +387,8 @@ násobkem, aby mosty padly do vrstev.
 s odstupem (otvory do boku míří dopředu): otevřete ho v OpenSCADu, nebo kostky
 vytiskněte a podle nich doladíte vůle pro svou tiskárnu.
 
-Každá kostka v `holes/demo.scad` má štítek s druhem otvoru, variantou a velikostí;
-`labels = "none"` dá kostky bez štítků.
+Před každou kostkou leží samostatný štítek s druhem otvoru, variantou a velikostí;
+`labels = "none"` dá jen kostky.
 
 ![holes/demo.scad zepředu shora](previews/holes_demo_top.png)
 ![holes/demo.scad zespodu, strana podložky](previews/holes_demo_bottom.png)
@@ -406,6 +410,8 @@ od horního okraje obrázku; `orient = "standing"` při pohledu ve směru šroub
 | `cube.scad` | `chamfered_cube(size, c, c_bottom, center, angle, angle_bottom)` | kvádr se zkosenými hranami; horní a spodní zkosení jako výše, svislé hrany 45° | <img src="previews/chamfers/cube_45.png" width="160" alt="cube_45"><br><sub>45°</sub><br><img src="previews/chamfers/cube_two_distances.png" width="160" alt="cube_two_distances"><br><sub>dvě vzdálenosti</sub><br><img src="previews/chamfers/cube_angle.png" width="160" alt="cube_angle"><br><sub>vzdálenost a úhel</sub><br><img src="previews/chamfers/cube_sharp_bottom.png" width="160" alt="cube_sharp_bottom"><br><sub>ostrý spodek</sub> |
 | `edge.scad` | `chamfer_edge(l, c)`, `chamfer_edge(l, d1 =, d2 =)`, `chamfer_edge(l, d =, angle =)` | negativ: zkosí jednu hranu hotového dílu; tři typy: 45° / stejné vzdálenosti `c`, nesouměrné (dvě vzdálenosti, `d1` po horní ploše, `d2` po boční), vzdálenost a úhel (`d` po horní ploše, `angle` k ní) | <img src="previews/chamfers/edge_45.png" width="160" alt="edge_45"><br><sub>45°</sub><br><img src="previews/chamfers/edge_two_distances.png" width="160" alt="edge_two_distances"><br><sub>dvě vzdálenosti</sub><br><img src="previews/chamfers/edge_angle.png" width="160" alt="edge_angle"><br><sub>vzdálenost a úhel</sub> |
 
+Štítky v demu uvádějí modul, typ a velikost (`labels = false`: jen díly).
+
 ![chamfers/demo.scad](previews/chamfers_demo.png)
 
 ### Zaoblení
@@ -416,6 +422,8 @@ od horního okraje obrázku; `orient = "standing"` při pohledu ve směru šroub
 | `rect.scad` | `rounded_rect(size, r, center)` | 2D obdélník se zaoblenými rohy | <img src="previews/fillets/rect.png" width="160" alt="rect"> |
 | `cube.scad` | `rounded_cube(size, r, bottom, center)` | kvádr se zaoblenými hranami, spodek jako výše | <img src="previews/fillets/cube_chamfer.png" width="160" alt="cube_chamfer"><br><sub>spodek "chamfer"</sub><br><img src="previews/fillets/cube_tangent.png" width="160" alt="cube_tangent"><br><sub>spodek "tangent"</sub><br><img src="previews/fillets/cube_round.png" width="160" alt="cube_round"><br><sub>spodek "round"</sub><br><img src="previews/fillets/cube_sharp.png" width="160" alt="cube_sharp"><br><sub>spodek "sharp"</sub> |
 | `edge.scad` | `fillet_edge(l, r, center)` | negativ: zaoblí jednu hranu hotového dílu (ne spodní hranu, tam `chamfer_edge`) | <img src="previews/fillets/edge.png" width="160" alt="edge"> |
+
+Štítky v demu uvádějí modul, typ a velikost (`labels = false`: jen díly).
 
 ![fillets/demo.scad](previews/fillets_demo.png)
 
